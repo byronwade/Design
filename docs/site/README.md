@@ -4,7 +4,7 @@
 
 ## Product shape
 
-Design Contract is a compact browser for AI-ready design control-plane packs, not a standalone component or block gallery. Local data in `website/src/data/contract-projects.ts` describes each pack as one authored `DESIGN.md` grammar, a universal Skill, agent prompt, command, roles, optional visual references, component bases, checks, receipts, and canonical engine context.
+Design Contract is a compact browser for AI-ready design control-plane packs, not a standalone component or block gallery. Local data in `website/src/data/contract-projects.ts` describes each pack as one authored `DESIGN.md` grammar, app type, component-source policy, universal Skill, agent prompt, command, roles, selected visual references, component recipes, state matrix, system-gap proposals, checks, receipts, entitlements, and canonical engine context.
 
 The primary routes are:
 
@@ -40,7 +40,7 @@ Keep the surrounding site restrained:
 - make contract-specific detail pages inherit the tone, palette, type treatment, and component behavior described by that pack;
 - verify the actual rendered site at `1440px` and `390px` before approving a visual change.
 
-Projects can also use the package as a composition layer over shadcn/ui, another component source, or no component library. `DESIGN.md` records the Skill expectations, optional adapter, local primitive/block paths, app-type recipes, visual-reference policy, mappings, decisions, exceptions, and AI reuse policies. `design/references/` or an approved external source holds project-owned screenshots, photos, golden states, and Mobbin-style pattern references without bundling images into the package. This lets a project use the same source blocks for a SaaS workbench, admin console, content studio, or marketing surface while keeping the project’s own one-file grammar authoritative.
+Projects can also use the package as a composition layer over shadcn/ui, another component source, or no component library. `DESIGN.md` records the Skill expectations, optional adapter, local primitive/block paths, app-type recipes, visual-reference policy, mappings, decisions, exceptions, and AI reuse policies. `design/references/` and optional `design/references/manifest.json` hold project-owned screenshots, photos, golden states, annotations, provenance, and Mobbin-style pattern references without bundling images into the package. This lets a project use the same source blocks for a SaaS workbench, admin console, content studio, or marketing surface while keeping the project’s own one-file grammar authoritative.
 
 The site should preserve the Mobbin lesson without copying Mobbin: fast browsing, searchable categories, flow and pattern metadata, visual evidence, and direct routes into the reference library. It must not claim copied screenshots, bundled media, or proprietary source data.
 

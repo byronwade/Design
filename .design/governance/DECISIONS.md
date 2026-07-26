@@ -104,3 +104,9 @@ This file records canonical engine decisions. Installed projects record their ow
 - **Status:** accepted
 - **Decision:** consuming projects author one root `DESIGN.md` grammar. Optional screenshots, photos, golden states, and Mobbin-style notes live under `design/references/`. `AGENTS.md`, Skills, schemas, caches, fingerprints, task packets, receipts, and agent adapters are generated or hidden. The public workflow is `design init`, `design resolve`, `design check`, and `design verify`.
 - **Reason:** one source of truth gives humans a small editing surface while still giving every AI a deterministic resolver, independent checker, and receipt-backed verifier.
+
+## D-017 — Reference selection and gap proposals
+
+- **Status:** accepted
+- **Decision:** visual-reference manifests are optional project-owned metadata under `design/references/manifest.json`. `design resolve` selects a bounded task-specific reference set with reasons rather than sending every image or note. Observed mismatches are recorded as proposed system-gap receipts under `.design/receipts/gaps/` and never promoted automatically.
+- **Reason:** images can materially improve AI design cohesion, but bulk downloads, full-library prompt injection, and silent contract rewrites would weaken ownership, provenance, and review.

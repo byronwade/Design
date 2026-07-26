@@ -251,6 +251,10 @@ Acceptance requires a design receipt with source revision, contract fingerprint,
 
 Approved references live under `design/references/` and may include screenshots, photos, golden states, and pattern notes. Register why each reference matters, where it applies, what to preserve, and what not to copy. External observations and ContextDS-style extraction may provide drift evidence, but they never replace this file automatically.
 
+Projects may add `design/references/manifest.json` when file names and prose are not enough. The manifest records reference kind, source, ownership, license, target platform, surface, flow, component, state, device, confidence, relevance, annotations or focal regions, preservation notes, and do-not-copy limits. `design resolve` selects a bounded 3-8 relevant references for the task and explains why each one applies. A project can also start with zero references; missing references do not block adoption.
+
+Observed mismatches become system-gap proposals, not automatic edits. Classify a gap as a local exception, mapping defect, missing recipe, missing Skill, or contract defect; write the evidence and proposed target artifact to `.design/receipts/gaps/`; then promote it into this file, a mapping, a recipe, or a Skill only after review.
+
 ## Colors
 
 Warm cream canvas and warm-white paper replace cool blue-gray application backgrounds. Deep brown-black ink carries hierarchy. The clay accent is scarce and semantic: principal action, current focus, or meaningful selection—not decoration.

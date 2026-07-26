@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ContractPreview from '../../components/ContractPreview.astro';
 import ContractDemo from '../../components/ContractDemo.astro';
+import ComponentCompare from '../../components/ComponentCompare.astro';
 import Badge from '../../components/ui/Badge.astro';
 import Button from '../../components/ui/Button.astro';
 import Surface from '../../components/ui/Surface.astro';
@@ -48,7 +49,7 @@ const references = contractReferences(project);
           <p class="eyebrow">Design project / {String(index + 1).padStart(2, '0')}</p>
           <h1>{project.title}</h1>
           <p>{project.description}</p>
-          <div class="hero-contract-meta"><span>{project.skills.length} Skills</span><span>{project.files.length} control-plane files</span><span>{project.photos.length} reference entries</span></div>
+          <div class="hero-contract-meta"><span>{project.platform}</span><span>{project.appType}</span><span>{project.referenceManifest.selected}/{project.referenceManifest.available} references selected</span></div>
         </div>
         <div class="hero-contract-visual">
           <ContractPreview project={project} compact={true} />
@@ -58,6 +59,15 @@ const references = contractReferences(project);
           </div>
         </div>
       </header>
+
+      <section class="contract-answer-grid" aria-label="Contract project summary">
+        <Surface as="article"><span>01 / Intent</span><strong>What is this project?</strong><p>{project.productIntent}</p></Surface>
+        <Surface as="article"><span>02 / Source</span><strong>What owns the truth?</strong><p>Root DESIGN.md owns the grammar. Generated adapters, packets, receipts, and caches support it.</p></Surface>
+        <Surface as="article"><span>03 / Components</span><strong>What can it reuse?</strong><p>{project.componentSourcePolicy}</p></Surface>
+        <Surface as="article"><span>04 / References</span><strong>What should the AI inspect?</strong><p>{project.referenceManifest.policy}</p></Surface>
+        <Surface as="article"><span>05 / Packet</span><strong>What does the AI receive?</strong><p>{project.taskPacket.includes.join(', ')}.</p></Surface>
+        <Surface as="article"><span>06 / Evidence</span><strong>What proves conformance?</strong><p>{project.latestReceipt.command}</p></Surface>
+      </section>
 
       <Surface as="section" class="prompt-panel" aria-labelledby="copy-prompt-title">
         <div>
@@ -70,20 +80,64 @@ const references = contractReferences(project);
         <div class="command-ribbon"><span>Install / apply</span><code>{project.command}</code></div>
       </Surface>
 
-      <section class="component-showcase" aria-labelledby="component-showcase-title">
-        <p class="eyebrow">Rendered contract</p>
-        <div class="section-heading-row">
-          <h2 id="component-showcase-title">Same component vocabulary. A completely owned result.</h2>
-          <p>Every contract can start from the same core primitives. The product identity comes from the grammar rewriting structure, spacing, color, state, and copy for that contract.</p>
+      <section class="contract-context-panel" aria-labelledby="resolved-context-title">
+        <div>
+          <p class="eyebrow">Resolved packet</p>
+          <h2 id="resolved-context-title">The AI sees a narrow context, not a library dump.</h2>
+          <p><strong>Request:</strong> {project.taskPacket.request}</p>
         </div>
-        <ContractDemo project={project} />
+        <div class="context-chip-list">{project.resolvedContext.map((item) => <span>{item}</span>)}</div>
+      </section>
+
+      <section class="component-showcase" aria-labelledby="component-compare-title">
+        <p class="eyebrow">Base primitive &rarr; owned result</p>
+        <div class="section-heading-row">
+          <h2 id="component-compare-title">The same shadcn component, rewritten by the contract.</h2>
+          <p>Left is the stock shadcn/ui primitive every project starts from. Right is what <strong>{project.shortTitle}</strong> generates &mdash; identical anatomy, but product-owned tokens, states, and copy.</p>
+        </div>
+        <ComponentCompare tone={project.tone} />
+
+        <div class="showcase-full">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow">Rendered surface</p>
+              <h2>Those primitives, composed into a real page.</h2>
+            </div>
+            <p>The same vocabulary assembled into one working surface for this contract &mdash; the interface the AI is asked to reproduce and verify.</p>
+          </div>
+          <ContractDemo project={project} />
+        </div>
+
         <div class="component-contract-grid">
           {project.components.map((component) => (
             <Surface as="article">
-              <span>{component.shadcnBase}</span>
+              <span>shadcn/ui &middot; {component.shadcnBase}</span>
               <h3>{component.name}</h3>
               <p>{component.intent}</p>
+              <div class="mini-meta-list">
+                <small>Variants: {component.variants?.join(', ')}</small>
+                <small>States: {component.states?.join(', ')}</small>
+                <code>{component.evidence}</code>
+              </div>
             </Surface>
+          ))}
+        </div>
+      </section>
+
+      <section class="state-matrix-section" aria-labelledby="state-matrix-title">
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">State matrix</p>
+            <h2 id="state-matrix-title">Component fidelity means every required state is designed.</h2>
+          </div>
+          <p>These states are what the resolver and verifier expect the AI to handle before a surface is accepted.</p>
+        </div>
+        <div class="state-matrix-grid">
+          {project.stateMatrix.map((row) => (
+            <article>
+              <strong>{row.component}</strong>
+              <div>{row.coverage.map((state) => <span>{state}</span>)}</div>
+            </article>
           ))}
         </div>
       </section>
@@ -127,6 +181,28 @@ const references = contractReferences(project);
           <p class="eyebrow">Reference memory</p>
           <h2>Photos and screenshots stay here.</h2>
           <div class="photo-reference-list">{project.photos.map((photo) => <div><strong>{photo.label}</strong><code>{photo.path}</code><p>{photo.note}</p></div>)}</div>
+        </article>
+        <article>
+          <p class="eyebrow">Selected references</p>
+          <h2>Why these apply.</h2>
+          <div class="pill-list">{project.referenceManifest.coverage.map((field) => <span>{field}</span>)}</div>
+          <p>{project.referenceManifest.selected} selected from {project.referenceManifest.available} approved entries for this packet.</p>
+        </article>
+        <article>
+          <p class="eyebrow">Latest receipt</p>
+          <h2>{project.latestReceipt.status}</h2>
+          <div class="file-list"><code>{project.latestReceipt.revision}</code><code>{project.latestReceipt.command}</code></div>
+          <div class="pill-list">{project.latestReceipt.evidence.map((item) => <span>{item}</span>)}</div>
+        </article>
+        <article>
+          <p class="eyebrow">System gaps</p>
+          <h2>Observed gaps do not rewrite truth.</h2>
+          <div class="skill-card-list">{project.systemGaps.map((gap) => <div><strong>{gap.classification} / {gap.status}</strong><p>{gap.summary}</p><code>{gap.proposal}</code></div>)}</div>
+        </article>
+        <article>
+          <p class="eyebrow">Entitlements</p>
+          <h2>Local-first now, hosted later.</h2>
+          <div class="pill-list">{project.entitlements.map((item) => <span>{item}</span>)}</div>
         </article>
       </section>
 

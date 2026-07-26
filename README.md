@@ -138,6 +138,8 @@ Understand -> Resolve -> Build -> Check -> Verify
 
 `resolve` must return only relevant components, tokens, patterns, references, constraints, and checks. It must not dump the full engine into the prompt.
 
+When `design/references/manifest.json` exists, `resolve` scores approved references by request terms, target profile, app type, component intent, state coverage, confidence, and relevance. The packet carries a bounded 3-8 reference selection with reasons, preserve notes, do-not-copy limits, provenance, hashes when available, and annotations. When no manifest exists, the resolver still returns applicable `DESIGN.md` reference policy and any small approved local reference inventory it can safely identify.
+
 ## Profiles
 
 | Profile | Product |
@@ -283,6 +285,20 @@ Reference designs are not required for initial adoption. They become valuable wh
 The Mobbin-style model is useful because it organizes real product inspiration by surface, flow, pattern, interaction, and screen state. Design Contract should learn from that browsing shape without copying Mobbin data, imagery, brand, or paywalled content. A reference entry must say what to preserve and what not to copy so inspiration does not become imitation.
 
 Agents must inspect applicable approved references before designing or visually modifying a surface and list the references used in the task packet or receipt. If no approved reference applies, they should say so and continue from `DESIGN.md`, production code, and the real rendered surface.
+
+Structured reference manifests are optional and live at `design/references/manifest.json` when a project needs stronger routing. Supported kinds are `image`, `screenshot`, `photo`, `figma`, `golden`, `pattern`, and `source-link`. Each entry records source path or URL, ownership and license, platform/surface/flow/component/state/device applicability, confidence, relevance, annotations or focal regions, what to preserve, and what not to copy. The package validates this shape with `schemas/reference-manifest.schema.json`.
+
+## System-gap workflow
+
+A mismatch between generated UI and the active contract is evidence, not automatic truth. Classify it as one of:
+
+- `local-exception`
+- `mapping-defect`
+- `missing-recipe`
+- `missing-skill`
+- `contract-defect`
+
+Phase 1 records proposed improvements as `.design/receipts/gaps/system-gap-*.json` using `schemas/system-gap.schema.json`. A proposal names the evidence source, affected surface or receipt, target artifact, suggested change, and future packet effect. It is never promoted into `DESIGN.md`, component mappings, recipes, or Skills until a reviewer accepts it and edits the authoritative artifact deliberately.
 
 ## External drift adapters
 

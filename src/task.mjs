@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { buildResolutionPlan } from './resolve.mjs';
-import { exists, hash, safeId } from './utils.mjs';
+import { selectTaskReferences } from './references.mjs';
+import { hash, safeId } from './utils.mjs';
 
 const COMPONENT_KEYWORDS = [
   ['button', ['button', 'action', 'submit', 'save', 'delete', 'approve', 'commit']],
@@ -96,20 +97,6 @@ function boundedDocuments(targetPlan, requestWords) {
     }));
 }
 
-async function readReferences(target, design, requestWords) {
-  const candidates = [];
-  const fromDesign = section(design, 'References');
-  for (const line of linesContaining(fromDesign, requestWords, 12)) candidates.push({ source: 'DESIGN.md', line });
-  const referencesRoot = path.join(target, 'design/references');
-  if (await exists(referencesRoot)) {
-    const entries = await fs.readdir(referencesRoot, { withFileTypes: true });
-    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name)).slice(0, 20)) {
-      candidates.push({ source: `design/references/${entry.name}`, line: entry.isDirectory() ? 'reference folder' : 'reference file' });
-    }
-  }
-  return candidates;
-}
-
 export async function resolveTaskContext({ target, request, targetId = null }) {
   if (!request || !String(request).trim()) throw new Error('design resolve requires --request "what the AI should build or change".');
   const plan = await buildResolutionPlan({ target });
@@ -123,6 +110,7 @@ export async function resolveTaskContext({ target, request, targetId = null }) {
   const classification = classifyRequest(String(request));
   const taskModel = defaultTaskModel(String(request), targetPlan, classification);
   const guidance = readGuidance(design);
+  const references = await selectTaskReferences({ target, design, requestWords: words, taskModel, targetPlan });
   const packet = {
     schemaVersion: 1,
     action: 'resolve',
@@ -135,7 +123,7 @@ export async function resolveTaskContext({ target, request, targetId = null }) {
       components: classification.components,
       tokens: linesContaining(section(design, 'Tokens and Component Sources') || design, [...classification.components, 'color', 'spacing', 'radius'], 10),
       patterns: linesContaining(section(design, 'Layout and Navigation') || design, [...classification.components, 'layout', 'navigation', 'state'], 10),
-      references: await readReferences(target, design, words),
+      references,
       documents: boundedDocuments(targetPlan, words),
     },
     guidance,

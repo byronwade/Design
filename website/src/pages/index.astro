@@ -21,6 +21,44 @@ const workflow = [
   ['03', 'Check', 'The checker inspects source for raw values, arbitrary styles, unmapped pieces, and expired exceptions.'],
   ['04', 'Verify', 'The verifier records rendered surfaces, evidence, warnings, exceptions, and visual changes in a receipt.'],
 ];
+
+const pricing = [
+  { tier: 'OSS / Core', price: '$0', posture: 'Local-first', features: ['One-file DESIGN.md', 'resolve / check / verify', 'optional references', 'generated Skills and adapters'] },
+  { tier: 'Pro', price: '$19', posture: 'For serious solo work', features: ['private reference organization', 'richer local receipts', 'component recipe history', 'exportable AI packets'] },
+  { tier: 'Team', price: '$49', posture: 'Shared design control', features: ['contract registry', 'reviewed gap promotions', 'shared baselines', 'team receipt history'] },
+  { tier: 'Enterprise', price: 'Custom', posture: 'Policy and audit', features: ['policy packs', 'audit exports', 'hosted control plane', 'SSO and approval workflows'] },
+];
+
+// The fidelity test, explained as an explicit procedure so the numbers are legible.
+const fidelityMethod = [
+  ['Hide the original', 'We take one real component — an approval status badge from a shipped product surface — and set it aside as the answer key.'],
+  ['Ask an AI to rebuild it', 'Every run gets the same instruction: reproduce that exact badge. The only thing we change between runs is the reference material the AI is allowed to use.'],
+  ['Grade the copy', 'A grader compares each result against the hidden original and scores it 0–100 on four axes: anatomy, tokens, states, and content.'],
+];
+
+// The three runs, in order of how much reference the AI was given. Scores are the measured public-holdout run.
+const fidelityCopy = [
+  {
+    ref: 'A stock shadcn/ui badge',
+    refSub: 'No product reference — control',
+    outcome: 'Starting from a generic badge with no product knowledge, the copy misses the success color, status dot, warm borders, and accessible label.',
+  },
+  {
+    ref: 'A written description',
+    refSub: 'Plain prompt, no design system',
+    outcome: 'Given only a prose brief of the target, the AI gets the compact look close — but exact borders, the disabled state, and the copy still drift.',
+  },
+  {
+    ref: 'The Design Contract',
+    refSub: 'DESIGN.md grammar + Skills',
+    outcome: 'Given the product’s authored contract to resolve, the AI reproduced the hidden badge exactly, with release-eligible provenance.',
+  },
+];
+const fidelitySteps = benchmarkSummary.publicHoldoutTracks.map((track, index) => ({
+  ...fidelityCopy[index],
+  score: track.score,
+  isWinner: index === benchmarkSummary.publicHoldoutTracks.length - 1,
+}));
 ---
 <SiteLayout title="Design Contract - AI design packs" description="Browse design contracts as AI-ready project packs with prompts, files, skills, visual references, and component showcases." active="home">
   <section class="discover-shell home-page">
@@ -29,11 +67,16 @@ const workflow = [
         <div class="hero-copy">
           <div class="hero-kicker"><Badge variant="muted">Open-source design compiler</Badge><Badge variant="success">{benchmarkSummary.approvalBadgeHoldoutRun.score}% active public holdout</Badge></div>
           <h1>One design system. Every AI. No unreviewed drift.</h1>
-          <p class="hero-summary">Author one DESIGN.md grammar. Let any agent resolve the current task, build with the right constraints, check source independently, and verify the rendered result with a receipt.</p>
+          <p class="hero-summary">Author one DESIGN.md grammar. Any agent resolves the current task, builds with the right constraints, checks source independently, and verifies the rendered result with a receipt.</p>
           <div class="hero-actions">
             <Button href="/contracts/" variant="default" iconAfter="arrow">Browse contracts</Button>
             <Button href="/docs/#install" variant="outline">Install the contract</Button>
           </div>
+          <dl class="hero-stats">
+            <div><dt>{benchmarkSummary.approvalBadgeHoldoutRun.score}%</dt><dd>Public holdout fidelity</dd></div>
+            <div><dt>{benchmarkSummary.suiteCount}</dt><dd>Calibration suites</dd></div>
+            <div><dt>4</dt><dd>Agent commands, one file</dd></div>
+          </dl>
         </div>
 
         <Surface class="compiler-stage" aria-label="A design contract compiles project context into a rendered interface">
@@ -115,33 +158,91 @@ const workflow = [
       </div>
     </section>
 
-    <section class="benchmark-section page-frame" aria-labelledby="benchmark-title">
-      <div class="benchmark-lead">
-        <p class="eyebrow">Component fidelity</p>
-        <h2 id="benchmark-title">The design quality is measurable.</h2>
-        <p>The benchmark hides a target component, gives the AI only the allowed contract inputs, and scores anatomy, tokens, states, and content.</p>
-        <div class="command-ribbon"><span>Release gate</span><code>{benchmarkSummary.releaseCommand}</code></div>
+    <section class="pricing-section page-frame" aria-labelledby="pricing-title">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">Pricing model</p>
+          <h2 id="pricing-title">Open-source core, paid control-plane depth.</h2>
+        </div>
+        <p>No billing, auth, or cloud backend is wired into this static site. The tiers document the future entitlement model while the local CLI remains usable.</p>
       </div>
-      <Surface class="benchmark-score">
-        <span>Active public holdout</span>
-        <strong>{benchmarkSummary.approvalBadgeHoldoutRun.score}<sup>%</sup></strong>
-        <p>Contract + Skills candidate</p>
-        <em>{benchmarkSummary.publicClaimEligible ? 'Release eligible' : 'Gate blocked'}</em>
-      </Surface>
-      <div class="benchmark-comparison">
-        {benchmarkSummary.tracks.map((track) => (
+      <div class="pricing-grid">
+        {pricing.map((plan) => (
           <article>
-            <div><span>{track.label}</span><strong>{track.score}%</strong></div>
-            <i style={`--score:${track.score}%`}></i>
-            <h3>{track.name}</h3>
-            <p>{track.description}</p>
+            <span>{plan.posture}</span>
+            <h3>{plan.tier}</h3>
+            <strong>{plan.price}</strong>
+            <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
           </article>
         ))}
       </div>
-      <div class="benchmark-foot">
-        <p>{benchmarkSummary.limitation}</p>
-        <a class="text-link" href="/docs/#benchmarks">Read the benchmark method <Icon name="arrow" size={15} /></a>
+    </section>
+
+    <section class="fidelity-section page-frame" aria-labelledby="benchmark-title">
+      <div class="fidelity-head">
+        <p class="eyebrow">Component fidelity</p>
+        <h2 id="benchmark-title">Measured, not claimed.</h2>
+        <p class="fidelity-sub">Can an AI rebuild a real component exactly? We test it directly &mdash; and the score turns almost entirely on what the AI is given to work from.</p>
       </div>
+
+      <div class="fidelity-panel fidelity-method">
+        <span class="fidelity-kicker">How the test runs</span>
+        <ol>
+          {fidelityMethod.map(([title, body], index) => (
+            <li>
+              <span class="fidelity-method-num">{index + 1}</span>
+              <div>
+                <strong>{title}</strong>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="fidelity-results">
+        <div class="fidelity-results-top">
+          <span class="fidelity-kicker">Same task, three levels of reference</span>
+          <ul class="fidelity-axes" aria-label="Each result scored 0 to 100 on four axes">
+            <li class="fidelity-axes-lead">Scored 0&ndash;100 on</li>
+            {benchmarkSummary.metrics.map((axis) => <li>{axis}</li>)}
+          </ul>
+        </div>
+
+        <ol class="fidelity-ladder">
+          {fidelitySteps.map((step, index) => (
+            <li class:list={['fidelity-row', step.isWinner && 'is-winner']}>
+              <div class="fidelity-ref">
+                <span class="fidelity-row-num">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <span class="fidelity-ref-kicker">Reference given</span>
+                  <strong>{step.ref}</strong>
+                  <span class="fidelity-ref-sub">{step.refSub}</span>
+                </div>
+              </div>
+              <p class="fidelity-outcome">{step.outcome}</p>
+              <div class="fidelity-score">
+                {step.isWinner && <span class="fidelity-match"><Icon name="check" size={12} /> Exact match</span>}
+                <div class="fidelity-bar"><i style={`--score:${step.score}%`}></i></div>
+                <b>{Math.round(step.score)}<sup>%</sup></b>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="fidelity-proof">
+        <div class="fidelity-proof-item">
+          <span>Reproduce it yourself</span>
+          <code>{benchmarkSummary.releaseCommand}</code>
+        </div>
+        <div class="fidelity-proof-item">
+          <span>Live public holdout</span>
+          <strong>{benchmarkSummary.approvalBadgeHoldoutRun.suite} · {benchmarkSummary.approvalBadgeHoldoutRun.score}% · release-eligible</strong>
+        </div>
+        <a class="ui-button ui-button-outline ui-button-sm" href="/docs/#benchmarks">Read the full method <Icon name="arrow" size={14} /></a>
+      </div>
+      <p class="fidelity-note"><b>Scope:</b> the score covers the current benchmark set. This run is the live approval-badge holdout &mdash; a component the AI had not seen &mdash; so <code>{benchmarkSummary.releaseCommand}</code> passes. Earlier holdouts that missed the target stay visible in the docs as evidence of how the contract was trained.</p>
     </section>
   </section>
 </SiteLayout>

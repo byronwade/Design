@@ -7,6 +7,14 @@ status: normative
 
 # Changelog
 
+## 1.4.0 — 2026-07-26
+
+- added optional `design/references/manifest.json` reference intelligence with image, screenshot, photo, Figma, golden, pattern, and source-link metadata
+- changed `design resolve` so task packets include a bounded selected-reference set with scores, reasons, preserve notes, do-not-copy limits, annotations, provenance, and fingerprints
+- added system-gap proposal receipts for local exceptions, mapping defects, missing recipes, missing Skills, and contract defects without automatic promotion into `DESIGN.md`
+- redesigned the official site around complete contract packs, including app type, component-source policy, resolved packet, state matrix, selected references, latest receipt, system gaps, component recipes, and static entitlement tiers
+- added schemas and tests for reference manifests and system-gap proposals
+
 ## 1.3.1 — 2026-07-23
 
 - strengthened `design verify --mode release` so receipts include a generated evidence manifest, rendered HTML inspection, optional browser screenshots, deterministic static captures, release evidence category gates, resolved state-matrix gates, and approved baseline comparison

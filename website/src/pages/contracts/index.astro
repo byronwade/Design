@@ -15,7 +15,7 @@ import { benchmarkSummary } from '../../data/benchmarks';
       <div class="contracts-heading-label"><Badge variant="muted">Contract library</Badge><Badge variant="success">{benchmarkSummary.approvalBadgeHoldoutRun.score}% verified holdout</Badge></div>
       <h1>Complete design control, ready for any AI.</h1>
       <div class="contracts-head-bottom">
-        <p>Each pack combines the one-file grammar, universal Skill, task prompt, component translation rules, optional visual memory, checks, and verification receipt. Open one to inspect the files and the interface it produces.</p>
+      <p>Each pack is a full design project: app type, component-source policy, selected references, task packet, component recipes, state coverage, gaps, and the latest receipt. Open one to inspect the AI handoff and the interface it produces.</p>
       </div>
     </header>
 
@@ -39,12 +39,13 @@ import { benchmarkSummary } from '../../data/benchmarks';
 
     <div class="contract-grid contract-pack-grid" id="contract-grid">
       {contractProjects.map((project) => (
-        <Surface as="a" class="contract-card contract-pack-card" href={`/contracts/${project.slug}/`} data-contract-section={project.status} data-search={`${project.title} ${project.tone} ${project.description} ${project.command} ${project.files.join(' ')} ${project.skills.map((skill) => `${skill.name} ${skill.purpose}`).join(' ')}`}>
+        <Surface as="a" class="contract-card contract-pack-card" href={`/contracts/${project.slug}/`} data-contract-section={project.status} data-search={`${project.title} ${project.tone} ${project.description} ${project.command} ${project.platform} ${project.appType} ${project.componentSourcePolicy} ${project.files.join(' ')} ${project.skills.map((skill) => `${skill.name} ${skill.purpose}`).join(' ')}`}>
           <ContractPreview project={project} />
-          <div class="contract-card-meta"><span>{project.status} / {project.tone}</span><Icon name="arrow" size={16} /></div>
+          <div class="contract-card-meta"><span>{project.status} / {project.platform} / {project.appType}</span><Icon name="arrow" size={16} /></div>
           <h2>{project.title}</h2>
           <p>{project.description}</p>
-          <div class="pack-card-foot"><span>{project.files.length} files</span><span>{project.skills.length} Skills</span><span>{project.photos.length} references</span></div>
+          <div class="pack-card-foot"><span>{project.files.length} files</span><span>{project.skills.length} Skills</span><span>{project.referenceManifest.selected}/{project.referenceManifest.available} refs</span></div>
+          <div class="contract-card-policy">{project.componentSourcePolicy}</div>
         </Surface>
       ))}
     </div>

@@ -18,6 +18,17 @@ type ContractProject = {
   photos: ReferencePhoto[]
   components: ComponentRewrite[]
   references: string[]
+  productIntent: string
+  appType: string
+  platform: string
+  componentSourcePolicy: string
+  referenceManifest: ReferenceManifestSummary
+  resolvedContext: string[]
+  taskPacket: TaskPacketSummary
+  stateMatrix: StateCoverage[]
+  latestReceipt: ReceiptSummary
+  systemGaps: SystemGapSummary[]
+  entitlements: string[]
 }
 ```
 
@@ -37,7 +48,7 @@ type ReferenceItem = {
 
 Benchmark summaries for the public site live in `website/src/data/benchmarks.ts` and must be traceable to `benchmarks/component-fidelity/` plus `npm run benchmark` output. Public accuracy claims require release-eligible clean-room candidates with matching prompt and allowed-input hashes, a public-claim holdout suite, and no calibration fixtures. When a clean run is below target, show the measured score and misses as product evidence. When a trained suite reaches target after miss-derived contract updates, label it as training evidence instead of public accuracy.
 
-The current static site is the transport. Contract pages should render the AI handoff, universal Skill, task packet anchors, checks, receipts, reference memory, and component showcase from the pack while still linking to canonical engine context. They should not know whether the record later came from a TypeScript module, API route, or database query.
+The current static site is the transport. Contract pages should render the AI handoff, universal Skill, task packet anchors, selected references, component recipes, state matrix, system-gap proposals, checks, receipts, reference memory, entitlement model, and component showcase from the pack while still linking to canonical engine context. They should not know whether the record later came from a TypeScript module, API route, or database query.
 
 ## Current contribution workflow
 
@@ -48,7 +59,7 @@ Today a contribution is a pull request that changes the owning contract pack, sc
 When a backend is introduced, preserve these public invariants:
 
 1. Contract pack `slug` remains the stable public URL under `/contracts/<slug>/`.
-2. `title`, `status`, `description`, `command`, `prompt`, `files`, `roles`, `skills`, `photos`, `components`, and `references` remain available for cards, filters, metadata, and sharing.
+2. `title`, `status`, `description`, `command`, `prompt`, `files`, `roles`, `skills`, `photos`, `components`, `references`, `appType`, `platform`, `referenceManifest`, `stateMatrix`, `latestReceipt`, `systemGaps`, and `entitlements` remain available for cards, filters, metadata, and sharing.
 3. The source contract remains authoritative; rendered HTML is never the editable record.
 4. The universal Skill remains the executable AI layer; `DESIGN.md` remains the authored source and task packets remain generated context.
 5. Visual references stay project-owned and must not become bundled default media.

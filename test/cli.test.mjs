@@ -6,6 +6,7 @@ import test from 'node:test';
 import {
   checkDesign, doctorContract, explainContract, installContract, resolveInstalledContract,
   recordContextDsDriftEvidence,
+  recordSystemGapProposal,
   resolveTaskContext, statusContract, syncContract, validatePackage, validateProject,
   verifyDesign,
 } from '../src/core.mjs';
@@ -101,7 +102,99 @@ test('resolves a bounded task packet without dumping the full engine', async () 
   assert.ok(packet.relevant.components.includes('button'));
   assert.ok(packet.relevant.components.includes('dialog'));
   assert.ok(packet.relevant.documents.every((document) => document.source === 'project'));
+  assert.ok(packet.relevant.references.selectedCount >= 1);
   await fs.access(path.join(target, '.design/generated/TASK.json'));
+});
+
+test('selects task-scoped approved references with reasons', async () => {
+  const target = await temp();
+  await installContract({ target, profiles: ['web-app'], adapters: [], appType: 'saas-workbench' });
+  const manifestPath = path.join(target, 'design/references/manifest.json');
+  await fs.writeFile(manifestPath, `${JSON.stringify({
+    schemaVersion: 1,
+    references: [
+      {
+        id: 'warm/dialog/delete-confirmation',
+        kind: 'golden',
+        title: 'Warm delete confirmation dialog',
+        summary: 'A destructive dialog with consequence copy, focus handling, and recovery.',
+        source: { path: 'design/references/warm/delete-dialog.png' },
+        appliesTo: { platforms: ['web-app'], appTypes: ['saas-workbench'], components: ['dialog', 'button'], states: ['default', 'focus-visible', 'error'] },
+        ownership: { owner: 'design team', license: 'project-approved', source: 'internal golden state' },
+        preserve: ['Warm surface, single primary destructive commitment, visible consequence.'],
+        doNotCopy: ['Do not copy customer data or exact production account names.'],
+        confidence: 0.95,
+        relevance: 0.9,
+        tags: ['delete', 'confirmation', 'dialog']
+      },
+      {
+        id: 'warm/action/primary-button',
+        kind: 'screenshot',
+        title: 'Warm primary action',
+        source: { path: 'design/references/warm/primary-button.png' },
+        appliesTo: { platforms: ['web-app'], appTypes: ['saas-workbench'], components: ['button'], states: ['default', 'hover', 'disabled'] },
+        ownership: { owner: 'design team', license: 'project-approved', source: 'internal screenshot' },
+        preserve: ['Clay commitment color and compact height.'],
+        doNotCopy: ['Do not make every action primary.'],
+        confidence: 0.9,
+        relevance: 0.82
+      },
+      {
+        id: 'warm/error-state',
+        kind: 'pattern',
+        title: 'Warm recovery state',
+        source: { path: 'design/references/warm/error-state.md' },
+        appliesTo: { platforms: ['web-app'], states: ['error'] },
+        ownership: { owner: 'design team', license: 'project-approved', source: 'pattern note' },
+        preserve: ['Name the object, consequence, and recovery action.'],
+        doNotCopy: ['Do not apologize or use vague failure copy.'],
+        confidence: 0.85,
+        relevance: 0.7
+      },
+      {
+        id: 'marketing/hero',
+        kind: 'photo',
+        title: 'Marketing product photo',
+        source: { path: 'design/references/marketing/hero.png' },
+        appliesTo: { platforms: ['web-marketing'], components: ['card'] },
+        ownership: { owner: 'brand team', license: 'project-approved', source: 'internal photo' },
+        preserve: ['Object material.'],
+        doNotCopy: ['Do not apply to operational dialogs.'],
+        confidence: 0.7,
+        relevance: 0.2
+      }
+    ],
+  }, null, 2)}\n`);
+  const packet = await resolveTaskContext({ target, request: 'Add a delete confirmation dialog with a primary button and error recovery' });
+  assert.equal(packet.relevant.references.manifest.loaded, true);
+  assert.ok(packet.relevant.references.selectedCount >= 3);
+  assert.ok(packet.relevant.references.selectedCount <= 8);
+  assert.ok(packet.relevant.references.items[0].id.includes('delete-confirmation'));
+  assert.match(packet.relevant.references.items[0].reason, /matches/);
+  assert.ok(packet.relevant.references.items.every((item) => item.preserve.length && item.doNotCopy.length));
+});
+
+test('records system-gap proposals without promoting design truth', async () => {
+  const target = await temp();
+  await installContract({ target, profiles: ['web-app'], adapters: [] });
+  const before = await fs.readFile(path.join(target, 'DESIGN.md'), 'utf8');
+  const proposal = await recordSystemGapProposal({
+    target,
+    gap: {
+      classification: 'missing-recipe',
+      summary: 'The dialog needs a stale-reference recovery recipe before release.',
+      evidence: { source: 'design verify', receipt: '.design/receipts/latest.json', surface: 'settings-dialog', findings: ['Missing stale reference state.'] },
+      proposal: {
+        targetArtifact: 'DESIGN.md#Components',
+        change: 'Add an accepted stale-reference dialog recipe after reviewer approval.',
+        futurePacketEffect: 'Future dialog packets include stale-reference state requirements.',
+      },
+    },
+  });
+  assert.equal(proposal.status, 'proposed');
+  assert.equal(proposal.promoted, false);
+  assert.equal(await fs.readFile(path.join(target, 'DESIGN.md'), 'utf8'), before);
+  await fs.access(path.join(target, proposal.receipt));
 });
 
 test('rejects an invalid composition adapter before release', async () => {

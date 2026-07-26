@@ -109,7 +109,7 @@ export async function validatePackage({ google = true, requireGoogle = false } =
     '.design/AGENT.md', '.design/DESIGN.md', '.design/INDEX.md', '.design/manifest.json',
     '.design/schema/manifest.schema.json', '.design/schema/rules.schema.json', '.design/quality/RULES.json',
     'templates/AGENTS.md', 'templates/design/PROJECT.md', 'templates/design/COMPONENTS.md', 'templates/design/REFERENCES.md', 'templates/design/DECISIONS.md', 'templates/design/COMPOSITION.json',
-    'schemas/config.schema.json', 'schemas/lock.schema.json', 'schemas/generated-context.schema.json', 'schemas/composition.schema.json',
+    'schemas/config.schema.json', 'schemas/lock.schema.json', 'schemas/generated-context.schema.json', 'schemas/composition.schema.json', 'schemas/reference-manifest.schema.json', 'schemas/system-gap.schema.json',
   ];
   for (const relative of required) if (!await exists(path.join(packageRoot, relative))) addFinding(findings, 'error', 'required-file', relative, 'Required package file is missing.');
   if (findings.some((item) => item.severity === 'error')) return summarize(findings);
@@ -194,6 +194,19 @@ export async function validateProject({ target, google = true, requireGoogle = f
     try { composition = await readJson(path.join(target, 'design/COMPOSITION.json')); }
     catch (error) { addFinding(findings, 'error', 'composition-json', 'design/COMPOSITION.json', error.message); }
     if (composition) await validateJson(composition, path.join(schemaRoot, 'composition.schema.json'), findings, 'design/COMPOSITION.json');
+  }
+  if (await exists(path.join(target, 'design/references/manifest.json'))) {
+    try { await validateJson(await readJson(path.join(target, 'design/references/manifest.json')), path.join(schemaRoot, 'reference-manifest.schema.json'), findings, 'design/references/manifest.json'); }
+    catch (error) { addFinding(findings, 'error', 'reference-manifest-json', 'design/references/manifest.json', error.message); }
+  }
+  const gapRoot = path.join(target, '.design/receipts/gaps');
+  if (await exists(gapRoot)) {
+    for (const relative of await walk(gapRoot)) {
+      if (!relative.endsWith('.json')) continue;
+      const absolute = path.join(gapRoot, relative);
+      try { await validateJson(await readJson(absolute), path.join(schemaRoot, 'system-gap.schema.json'), findings, `.design/receipts/gaps/${relative}`); }
+      catch (error) { addFinding(findings, 'error', 'system-gap-json', `.design/receipts/gaps/${relative}`, error.message); }
+    }
   }
   const manifest = await loadManifest();
   if (lock && lock.packageVersion !== manifest.packageVersion) addFinding(findings, 'error', 'engine-version', '.design/lock.json', `Installed engine ${lock.packageVersion} does not match running compiler ${manifest.packageVersion}. Run design-contract sync.`);
