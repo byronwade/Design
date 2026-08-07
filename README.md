@@ -26,7 +26,7 @@ This repository exists to make design mechanically consistent across projects. A
 
 **Primitives** — Alert, Badge, Button, Card, Checkbox, Dialog, DropdownMenu, Field, Input, Label, Popover, RadioGroup, Select, Separator, Sheet, Skeleton, Switch, Table, Tabs, Textarea, Tooltip.
 
-**Components** — EmptyState, Metric, SearchField.
+**Components** — ActivityFeed, ComparisonScale, EmptyState, Metric, Pagination, PropertyList, SearchField, SelectableRow. Each one replaced a block a specimen was inlining; see `docs/COMPONENT_POLICY.md` for how that choice is made.
 
 **Patterns** — PageShell, ListPage, DetailPage, SettingsPage, EvidencePage, GuidedFlow.
 

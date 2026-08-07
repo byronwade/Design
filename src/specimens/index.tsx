@@ -97,7 +97,7 @@ export const specimens: SpecimenDefinition[] = [
     profile: "evidence",
     pattern: "EvidencePage",
     rationale:
-      "The question is the title and the answer is the first paragraph, including the part of the answer that is unflattering. Proof descends in decisiveness: headline metrics, a shared-scale comparison, then the exact table. Assumptions and sources stay one disclosure away so an auditor never has to ask.",
+      "The question is the title and the answer is the first paragraph, including the part of the answer that is unflattering. Proof descends in decisiveness: headline metrics, a shared-scale comparison, then the exact table. Assumptions and sources stay one disclosure away so an auditor never has to ask. The shared baseline is structural rather than a convention to remember: ComparisonScale takes the amounts and derives the scale, so a caller cannot normalize each bar against itself.",
     mayVary: [
       "Which metrics lead, and the comparison basis offered in the controls.",
       "Whether the comparison band uses bars, a chart, or a table.",

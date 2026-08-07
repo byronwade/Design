@@ -292,8 +292,8 @@
     "Breadcrumb \u2014 currently assembled from links in the PageHeader eyebrow slot.",
     "FilterBar \u2014 the ListPage command slot owns the layout today. A component would need to own filter state, overflow, and clearing, which is a design decision no product has driven yet.",
     "DataTable \u2014 sorting, column sizing, and virtualization over the Table primitive. Deliberately not built speculatively; it is the largest missing piece.",
-    "Scroll affordance for horizontally scrollable tables \u2014 a wide table gives no sign that more columns exist.",
-    "Inbox, timeline/dispatch, and showcase patterns are named in docs/PAGE_PATTERNS.md but have no pattern component yet."
+    "Inbox, timeline/dispatch, and showcase patterns are named in docs/PAGE_PATTERNS.md but have no pattern component yet.",
+    "Scroll affordance for horizontally scrollable tables \u2014 a wide table gives no sign more columns exist. The CSS-only background-attachment recipe is occluded by opaque row backgrounds (selected rows, table footer), so it would appear on some rows and not others. A correct version needs a sticky overlay inside the scroll container and belongs with DataTable."
   ],
   "rules": [
     "UI001 arbitrary visual value outside token owners",
