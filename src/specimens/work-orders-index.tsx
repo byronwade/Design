@@ -30,6 +30,7 @@ import {
   TableRow,
 } from "../components/ui/table";
 import { EmptyState } from "../components/empty-state";
+import { Pagination } from "../components/pagination";
 import { SearchField } from "../components/search-field";
 import { ListPage } from "../patterns/list-page";
 import {
@@ -171,17 +172,7 @@ export function WorkOrdersIndexSpecimen({ state = "default" }: { state?: Specime
       }
       footer={
         state === "default" || state === "dense" ? (
-          <>
-            <span className="tabular-nums">Showing 1–{rows.length} of 148</span>
-            <div className="flex items-center gap-[var(--ds-space-2)]">
-              <Button size="sm" variant="secondary" disabled>
-                Previous
-              </Button>
-              <Button size="sm" variant="secondary">
-                Next
-              </Button>
-            </div>
-          </>
+          <Pagination rangeStart={1} rangeEnd={rows.length} total={148} hasPrevious={false} />
         ) : undefined
       }
     >

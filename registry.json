@@ -5,19 +5,35 @@
       "path": "src/components/ui/alert.tsx",
       "level": "primitive",
       "purpose": "Explain a failure, risk, permission, or confirmation the user must understand",
-      "variants": ["info", "success", "warning", "danger"]
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ]
     },
     "Badge": {
       "path": "src/components/ui/badge.tsx",
       "level": "primitive",
       "purpose": "Compact state marker whose label carries the meaning",
-      "variants": ["neutral", "accent", "success", "warning", "danger"]
+      "variants": [
+        "neutral",
+        "accent",
+        "success",
+        "warning",
+        "danger"
+      ]
     },
     "Button": {
       "path": "src/components/ui/button.tsx",
       "level": "primitive",
       "purpose": "All button actions",
-      "variants": ["primary", "secondary", "ghost", "destructive"]
+      "variants": [
+        "primary",
+        "secondary",
+        "ghost",
+        "destructive"
+      ]
     },
     "Card": {
       "path": "src/components/ui/card.tsx",
@@ -78,7 +94,10 @@
       "path": "src/components/ui/sheet.tsx",
       "level": "primitive",
       "purpose": "Edge-anchored overlay for secondary work",
-      "variants": ["right", "bottom"]
+      "variants": [
+        "right",
+        "bottom"
+      ]
     },
     "Skeleton": {
       "path": "src/components/ui/skeleton.tsx",
@@ -99,7 +118,10 @@
       "path": "src/components/ui/tabs.tsx",
       "level": "primitive",
       "purpose": "Peer views of one object",
-      "variants": ["underline", "segmented"]
+      "variants": [
+        "underline",
+        "segmented"
+      ]
     },
     "Textarea": {
       "path": "src/components/ui/textarea.tsx",
@@ -111,21 +133,55 @@
       "level": "primitive",
       "purpose": "Names or clarifies a control the user can already see"
     },
+    "ActivityFeed": {
+      "path": "src/components/activity-feed.tsx",
+      "level": "component",
+      "purpose": "Ordered record history where every entry names its actor and time"
+    },
+    "ComparisonScale": {
+      "path": "src/components/comparison-scale.tsx",
+      "level": "component",
+      "purpose": "A few quantities compared on one derived baseline, readable as text without the bars"
+    },
     "EmptyState": {
       "path": "src/components/empty-state.tsx",
       "level": "component",
       "purpose": "Explain why a region is empty and what to do next",
-      "variants": ["first-run", "no-results", "no-access"]
+      "variants": [
+        "first-run",
+        "no-results",
+        "no-access"
+      ]
     },
     "Metric": {
       "path": "src/components/metric.tsx",
       "level": "component",
       "purpose": "One number with its period, comparison, and intent"
     },
+    "Pagination": {
+      "path": "src/components/pagination.tsx",
+      "level": "component",
+      "purpose": "Position within a result set, with the range and total always stated"
+    },
+    "PropertyList": {
+      "path": "src/components/property-list.tsx",
+      "level": "component",
+      "purpose": "Labelled facts about one object as a real description list"
+    },
     "SearchField": {
       "path": "src/components/search-field.tsx",
       "level": "component",
       "purpose": "Labelled search control for a command region"
+    },
+    "SelectableRow": {
+      "path": "src/components/selectable-row.tsx",
+      "level": "component",
+      "purpose": "A choice as a row: control slot, label, and the explanation that makes it decidable",
+      "variants": [
+        "compact",
+        "touch",
+        "boxed"
+      ]
     }
   },
   "patterns": {
@@ -159,45 +215,84 @@
       "path": "src/specimens/work-orders-index.tsx",
       "pattern": "ListPage",
       "profile": "workbench",
-      "states": ["default", "loading", "empty", "no-results", "error", "dense"],
-      "viewports": ["desktop", "narrow"]
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "no-results",
+        "error",
+        "dense"
+      ],
+      "viewports": [
+        "desktop",
+        "narrow"
+      ]
     },
     "work-order-detail": {
       "path": "src/specimens/work-order-detail.tsx",
       "pattern": "DetailPage",
       "profile": "workbench",
-      "states": ["default", "loading", "error", "no-results"],
-      "viewports": ["desktop", "narrow"]
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "no-results"
+      ],
+      "viewports": [
+        "desktop",
+        "narrow"
+      ]
     },
     "dispatch-settings": {
       "path": "src/specimens/dispatch-settings.tsx",
       "pattern": "SettingsPage",
       "profile": "workbench",
-      "states": ["default", "loading", "error"],
-      "viewports": ["desktop", "narrow"]
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "viewports": [
+        "desktop",
+        "narrow"
+      ]
     },
     "revenue-evidence": {
       "path": "src/specimens/revenue-evidence.tsx",
       "pattern": "EvidencePage",
       "profile": "evidence",
-      "states": ["default", "loading", "error"],
-      "viewports": ["desktop", "narrow"]
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "viewports": [
+        "desktop",
+        "narrow"
+      ]
     },
     "technician-checkin": {
       "path": "src/specimens/technician-checkin.tsx",
       "pattern": "GuidedFlow",
       "profile": "guided",
-      "states": ["default", "error"],
-      "viewports": ["touch", "narrow"]
+      "states": [
+        "default",
+        "error"
+      ],
+      "viewports": [
+        "touch",
+        "narrow"
+      ]
     }
   },
   "gaps": [
-    "Combobox — searchable, free-entry selection. Select is a listbox and does not substitute.",
-    "CommandMenu — global keyboard command surface.",
-    "Toast — transient confirmation for actions that leave no visible trace.",
-    "Pagination — currently assembled from Buttons inside ListPage footers.",
-    "Breadcrumb — currently assembled from links in the PageHeader eyebrow slot.",
-    "DataTable — sorting, column sizing, and virtualization over the Table primitive.",
+    "Combobox \u2014 searchable, free-entry selection. Select is a listbox and does not substitute.",
+    "CommandMenu \u2014 global keyboard command surface.",
+    "Toast \u2014 transient confirmation for actions that leave no visible trace.",
+    "Breadcrumb \u2014 currently assembled from links in the PageHeader eyebrow slot.",
+    "FilterBar \u2014 the ListPage command slot owns the layout today. A component would need to own filter state, overflow, and clearing, which is a design decision no product has driven yet.",
+    "DataTable \u2014 sorting, column sizing, and virtualization over the Table primitive. Deliberately not built speculatively; it is the largest missing piece.",
+    "Scroll affordance for horizontally scrollable tables \u2014 a wide table gives no sign that more columns exist.",
     "Inbox, timeline/dispatch, and showcase patterns are named in docs/PAGE_PATTERNS.md but have no pattern component yet."
   ],
   "rules": [

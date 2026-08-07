@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { ChevronLeft } from "lucide-react";
 import { Alert } from "../components/ui/alert";
 import { Button } from "../components/ui/button";
@@ -14,9 +13,9 @@ import {
   FieldLabel,
 } from "../components/ui/field";
 import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
 import { RadioGroup, RadioGroupItem } from "../components/ui/radio-group";
 import { Textarea } from "../components/ui/textarea";
+import { SelectableRow } from "../components/selectable-row";
 import { GuidedFlow, GuidedStepComplete } from "../patterns/guided-flow";
 import type { SpecimenState } from "./types";
 
@@ -104,9 +103,24 @@ export function TechnicianCheckinSpecimen({ state = "default" }: { state?: Speci
       <Card>
         <CardContent className="space-y-[var(--ds-space-4)] pt-[var(--ds-space-4)]">
           <p className="text-sm font-medium">Parts used</p>
-          <PartRow id="contactor" label="Compressor contactor, 40 A" detail="On the truck" checked />
-          <PartRow id="refrigerant" label="Refrigerant R-410A, 4 lb" detail="On the truck" checked />
-          <PartRow id="filter" label="Filter drier" detail="Not stocked — order required" />
+          <SelectableRow
+            size="touch"
+            control={<Checkbox defaultChecked />}
+            label="Compressor contactor, 40 A"
+            description="On the truck"
+          />
+          <SelectableRow
+            size="touch"
+            control={<Checkbox defaultChecked />}
+            label="Refrigerant R-410A, 4 lb"
+            description="On the truck"
+          />
+          <SelectableRow
+            size="touch"
+            control={<Checkbox />}
+            label="Filter drier"
+            description="Not stocked — order required"
+          />
           <Button variant="secondary" size="touch" className="w-full">
             Add a part
           </Button>
@@ -123,11 +137,13 @@ export function TechnicianCheckinSpecimen({ state = "default" }: { state?: Speci
           Answering no keeps the job open and notifies dispatch immediately.
         </p>
         <RadioGroup className="mt-[var(--ds-space-3)]">
-          <ServiceStateOption value="running" label="Yes, running" />
-          <ServiceStateOption
-            value="down"
+          <SelectableRow boxed size="touch" control={<RadioGroupItem value="running" />} label="Yes, running" />
+          <SelectableRow
+            boxed
+            size="touch"
+            control={<RadioGroupItem value="down" />}
             label="No, still down"
-            detail="Dispatch is paged and the window stays reserved."
+            description="Dispatch is paged and the window stays reserved."
           />
         </RadioGroup>
       </fieldset>
@@ -135,45 +151,4 @@ export function TechnicianCheckinSpecimen({ state = "default" }: { state?: Speci
   );
 }
 
-function ServiceStateOption({
-  value,
-  label,
-  detail,
-}: {
-  value: string;
-  label: string;
-  detail?: string;
-}) {
-  const id = React.useId();
-  return (
-    <div className="flex min-h-[var(--ds-control-touch)] items-start gap-[var(--ds-space-3)] rounded-[var(--ds-radius-control)] border border-[var(--ds-border-control)] p-[var(--ds-space-3)]">
-      <RadioGroupItem id={id} value={value} className="mt-0.5 size-5" />
-      <div className="min-w-0">
-        <Label htmlFor={id}>{label}</Label>
-        {detail && <p className="mt-1 text-sm text-[var(--ds-muted)]">{detail}</p>}
-      </div>
-    </div>
-  );
-}
 
-function PartRow({
-  id,
-  label,
-  detail,
-  checked,
-}: {
-  id: string;
-  label: string;
-  detail: string;
-  checked?: boolean;
-}) {
-  return (
-    <div className="flex items-start gap-[var(--ds-space-3)]">
-      <Checkbox id={id} defaultChecked={checked} className="mt-0.5 size-5" />
-      <div className="min-w-0">
-        <Label htmlFor={id}>{label}</Label>
-        <p className="mt-1 text-sm text-[var(--ds-muted)]">{detail}</p>
-      </div>
-    </div>
-  );
-}

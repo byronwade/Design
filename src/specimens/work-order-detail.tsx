@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { ChevronLeft, MoreHorizontal, Printer, RotateCw } from "lucide-react";
 import { Alert } from "../components/ui/alert";
 import { Badge } from "../components/ui/badge";
@@ -24,6 +23,8 @@ import {
   DropdownMenuTrigger,
 } from "../components/ui/dropdown-menu";
 import { Separator } from "../components/ui/separator";
+import { ActivityFeed, ActivityItem } from "../components/activity-feed";
+import { Property, PropertyList } from "../components/property-list";
 import { Skeleton } from "../components/ui/skeleton";
 import {
   Table,
@@ -121,18 +122,18 @@ export function WorkOrderDetailSpecimen({ state = "default" }: { state?: Specime
               <CardTitle>Customer</CardTitle>
             </CardHeader>
             <CardContent className="text-sm">
-              <dl className="space-y-[var(--ds-space-3)]">
-                <DetailRow label="Site" value={workOrder.site} />
-                <DetailRow label="Address" value={workOrder.address} />
-                <DetailRow label="Contact" value={workOrder.contact} />
-                <DetailRow label="Phone" value={workOrder.phone} />
-              </dl>
+              <PropertyList>
+                <Property label="Site" value={workOrder.site} />
+                <Property label="Address" value={workOrder.address} />
+                <Property label="Contact" value={workOrder.contact} />
+                <Property label="Phone" value={workOrder.phone} />
+              </PropertyList>
               <Separator className="my-[var(--ds-space-3)]" />
-              <dl className="space-y-[var(--ds-space-3)]">
-                <DetailRow label="Agreement" value={workOrder.agreement} />
-                <DetailRow label="Purchase order" value={workOrder.purchaseOrder} />
-                <DetailRow label="Opened" value={workOrder.opened} />
-              </dl>
+              <PropertyList>
+                <Property label="Agreement" value={workOrder.agreement} />
+                <Property label="Purchase order" value={workOrder.purchaseOrder} />
+                <Property label="Opened" value={workOrder.opened} />
+              </PropertyList>
             </CardContent>
           </Card>
 
@@ -141,16 +142,13 @@ export function WorkOrderDetailSpecimen({ state = "default" }: { state?: Specime
               <CardTitle>Activity</CardTitle>
             </CardHeader>
             <CardContent>
-              <ol className="space-y-[var(--ds-space-4)]">
+              <ActivityFeed>
                 {workOrderActivity.map((entry) => (
-                  <li key={entry.at} className="text-sm">
-                    <p className="text-[var(--ds-fg)]">{entry.summary}</p>
-                    <p className="mt-1 text-xs text-[var(--ds-muted)]">
-                      {entry.actor} · {entry.at}
-                    </p>
-                  </li>
+                  <ActivityItem key={entry.at} actor={entry.actor} at={entry.at}>
+                    {entry.summary}
+                  </ActivityItem>
                 ))}
-              </ol>
+              </ActivityFeed>
             </CardContent>
           </Card>
         </>
@@ -278,14 +276,6 @@ export function WorkOrderDetailSpecimen({ state = "default" }: { state?: Specime
   );
 }
 
-function DetailRow({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-[var(--ds-space-3)]">
-      <dt className="text-[var(--ds-muted)]">{label}</dt>
-      <dd className="min-w-0 break-words">{value}</dd>
-    </div>
-  );
-}
 
 /**
  * Destructive confirmation. The dialog names the object, states what is lost,

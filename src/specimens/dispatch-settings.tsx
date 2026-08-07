@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Alert } from "../components/ui/alert";
 import { Button } from "../components/ui/button";
 import { Checkbox } from "../components/ui/checkbox";
@@ -12,8 +11,8 @@ import {
   FieldLabel,
 } from "../components/ui/field";
 import { Input } from "../components/ui/input";
-import { Label } from "../components/ui/label";
 import { RadioGroup, RadioGroupItem } from "../components/ui/radio-group";
+import { SelectableRow } from "../components/selectable-row";
 import {
   Select,
   SelectContent,
@@ -128,18 +127,18 @@ export function DispatchSettingsSpecimen({ state = "default" }: { state?: Specim
             What dispatch may do when a job cannot fit inside the working day.
           </p>
           <RadioGroup defaultValue="ask" className="mt-[var(--ds-space-3)]">
-            <ChoiceRow
-              value="ask"
+            <SelectableRow
+              control={<RadioGroupItem value="ask" />}
               label="Ask a dispatcher first"
               description="The job stays unassigned until someone approves the overtime."
             />
-            <ChoiceRow
-              value="auto-urgent"
+            <SelectableRow
+              control={<RadioGroupItem value="auto-urgent" />}
               label="Schedule automatically for urgent jobs"
               description="Standard and low priority jobs still wait for approval."
             />
-            <ChoiceRow
-              value="never"
+            <SelectableRow
+              control={<RadioGroupItem value="never" />}
               label="Never schedule overtime"
               description="Jobs roll to the next working day."
             />
@@ -171,15 +170,11 @@ export function DispatchSettingsSpecimen({ state = "default" }: { state?: Specim
           </FieldControl>
           <FieldDescription>Plain text, up to 500 characters.</FieldDescription>
         </Field>
-        <div className="flex items-start gap-[var(--ds-space-3)]">
-          <Checkbox id="require-ack" defaultChecked />
-          <div className="min-w-0">
-            <Label htmlFor="require-ack">Require dispatchers to acknowledge this guidance</Label>
-            <p className="mt-1 text-sm text-[var(--ds-muted)]">
-              Asked once per shift, not once per job.
-            </p>
-          </div>
-        </div>
+        <SelectableRow
+          control={<Checkbox defaultChecked />}
+          label="Require dispatchers to acknowledge this guidance"
+          description="Asked once per shift, not once per job."
+        />
       </SettingsSection>
 
       <SettingsSection
@@ -234,30 +229,6 @@ export function DispatchSettingsSpecimen({ state = "default" }: { state?: Specim
   );
 }
 
-/** Radio plus its own explanation. The label and the description are both clickable. */
-function ChoiceRow({
-  value,
-  label,
-  description,
-}: {
-  value: string;
-  label: string;
-  description: string;
-}) {
-  const id = React.useId();
-  const descriptionId = `${id}-description`;
-  return (
-    <div className="flex items-start gap-[var(--ds-space-3)]">
-      <RadioGroupItem id={id} value={value} aria-describedby={descriptionId} className="mt-0.5" />
-      <div className="min-w-0">
-        <Label htmlFor={id}>{label}</Label>
-        <p id={descriptionId} className="mt-1 text-sm text-[var(--ds-muted)]">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 function DispatchSettingsLoading() {
   return (

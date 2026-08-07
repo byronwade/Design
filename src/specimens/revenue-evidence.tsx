@@ -20,6 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "../components/ui/table";
+import { ComparisonScale } from "../components/comparison-scale";
 import { Metric } from "../components/metric";
 import { EvidencePage, EvidenceSection } from "../patterns/evidence-page";
 import { formatCents, formatCompactCents, revenueBySegment } from "./fixtures";
@@ -53,8 +54,6 @@ export function RevenueEvidenceSpecimen({ state = "default" }: { state?: Specime
   if (state === "loading") {
     return <RevenueEvidenceLoading />;
   }
-
-  const maxCents = Math.max(...revenueBySegment.map((row) => row.currentCents));
 
   return (
     <EvidencePage
@@ -172,38 +171,22 @@ export function RevenueEvidenceSpecimen({ state = "default" }: { state?: Specime
         note="Bars share one scale; exact figures are in the table below"
       >
         <Card>
-          <CardContent className="space-y-[var(--ds-space-4)] pt-[var(--ds-space-4)]">
-            {revenueBySegment.map((row) => {
-              const change = changePercent(row.currentCents, row.priorCents);
-              return (
-                <div key={row.segment} className="min-w-0">
-                  <div className="flex items-baseline justify-between gap-[var(--ds-space-3)] text-sm">
-                    <span className="min-w-0 truncate">{row.segment}</span>
-                    <span className="shrink-0 tabular-nums">
-                      {formatCents(row.currentCents)}
-                      <span
-                        className={
-                          change >= 0
-                            ? "ml-[var(--ds-space-2)] text-[var(--ds-success)]"
-                            : "ml-[var(--ds-space-2)] text-[var(--ds-danger)]"
-                        }
-                      >
-                        {formatChange(change)}
-                      </span>
-                    </span>
-                  </div>
-                  <div
-                    aria-hidden
-                    className="mt-[var(--ds-space-2)] h-2 w-full rounded-[var(--ds-radius-pill)] bg-[var(--ds-surface-subtle)]"
-                  >
-                    <div
-                      className="h-2 rounded-[var(--ds-radius-pill)] bg-[var(--ds-accent)]"
-                      style={{ width: `${(row.currentCents / maxCents) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
+          <CardContent className="pt-[var(--ds-space-4)]">
+            <ComparisonScale
+              items={revenueBySegment.map((row) => {
+                const change = changePercent(row.currentCents, row.priorCents);
+                return {
+                  key: row.segment,
+                  label: row.segment,
+                  amount: row.currentCents,
+                  value: formatCents(row.currentCents),
+                  delta: {
+                    label: formatChange(change),
+                    intent: change >= 0 ? ("positive" as const) : ("negative" as const),
+                  },
+                };
+              })}
+            />
           </CardContent>
         </Card>
       </EvidenceSection>
