@@ -1,0 +1,5 @@
+import * as React from "react";
+import { cn } from "../../lib/utils";
+export interface SettingsPageProps { navigation?: React.ReactNode; children: React.ReactNode; className?: string; }
+export function SettingsPage({ navigation, children, className }: SettingsPageProps) { return <div className={cn("grid min-w-0 gap-[var(--ds-space-8)] lg:grid-cols-[14rem_minmax(0,1fr)]", className)}>{navigation ? <nav aria-label="Settings" className="min-w-0">{navigation}</nav> : null}<main className="min-w-0 max-w-3xl">{children}</main></div>; }
+export function SettingsSection({ title, description, children, className }: { title: React.ReactNode; description?: React.ReactNode; children: React.ReactNode; className?: string }) { return <section className={cn("grid gap-[var(--ds-space-4)] border-b border-[var(--ds-border)] py-[var(--ds-space-6)] first:pt-0", className)}><header><h2 className="text-base font-semibold text-[var(--ds-fg)]">{title}</h2>{description ? <p className="mt-1 text-sm leading-relaxed text-[var(--ds-muted)]">{description}</p> : null}</header>{children}</section>; }

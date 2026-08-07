@@ -1,1 +1,46 @@
-{"schemaVersion":1,"components":{"Button":{"path":"src/components/ui/button.tsx","level":"primitive","purpose":"All button actions","variants":["primary","secondary","ghost","destructive"]},"Input":{"path":"src/components/ui/input.tsx","level":"primitive","purpose":"Single-line textual input"},"Card":{"path":"src/components/ui/card.tsx","level":"primitive","purpose":"Independent bounded surface when containment has meaning"}},"patterns":{"PageShell":{"path":"src/patterns/page-shell.tsx","purpose":"Shared page geometry and header ownership"},"ListPage":{"path":"src/patterns/list-page.tsx","purpose":"Resource index with command region and dominant work surface"},"DetailPage":{"path":"src/patterns/detail-page.tsx","purpose":"Record workspace with optional contextual inspector"}},"rules":["UI001 arbitrary visual value outside token owners","UI002 unauthorized color or semantic misuse","UI003 unauthorized spacing/control dimension","UI004 unauthorized radius/shadow","UI005 raw interactive element where approved primitive exists","UI006 unapproved icon source","UI007 component creation without registry entry","UI008 duplicate or near-duplicate component candidate","UI009 route bypasses applicable shell/pattern","UI010 hardcoded typography outside type owners","UI011 hardcoded z-index outside overlay infrastructure","UI012 critical action available only through hidden interaction","UI013 missing accessible name/focus behavior","UI014 motion without token/reduced-motion behavior","UI015 competing source of truth"]}
+{
+  "schemaVersion": 2,
+  "layers": ["tokens", "primitives", "components", "patterns", "product"],
+  "components": {
+    "Button": {"path":"src/components/ui/button.tsx","level":"primitive","purpose":"All button actions","variants":["primary","secondary","ghost","destructive"]},
+    "Input": {"path":"src/components/ui/input.tsx","level":"primitive","purpose":"Single-line textual input"},
+    "Textarea": {"path":"src/components/ui/textarea.tsx","level":"primitive","purpose":"Multi-line textual input"},
+    "Select": {"path":"src/components/ui/select.tsx","level":"primitive","purpose":"Native single-choice selection until a richer shadcn Select is required"},
+    "Checkbox": {"path":"src/components/ui/checkbox.tsx","level":"primitive","purpose":"Boolean selection"},
+    "Field": {"path":"src/components/ui/field.tsx","level":"primitive","purpose":"Label, help, and validation relationship for form controls"},
+    "Badge": {"path":"src/components/ui/badge.tsx","level":"primitive","purpose":"Compact semantic status or category label"},
+    "Card": {"path":"src/components/ui/card.tsx","level":"primitive","purpose":"Independent bounded surface when containment has meaning"},
+    "Separator": {"path":"src/components/ui/separator.tsx","level":"primitive","purpose":"Semantic separation when spacing alone is insufficient"},
+    "Skeleton": {"path":"src/components/ui/skeleton.tsx","level":"primitive","purpose":"Loading placeholder preserving expected geometry"},
+    "Table": {"path":"src/components/ui/table.tsx","level":"primitive","purpose":"Semantic table foundation for exact lookup and dense records"},
+    "SearchField": {"path":"src/components/product/search-field.tsx","level":"component","purpose":"Canonical searchable text control"},
+    "PageHeader": {"path":"src/components/product/page-header.tsx","level":"component","purpose":"Page identity, description, metadata, and primary actions"},
+    "FilterBar": {"path":"src/components/product/filter-bar.tsx","level":"component","purpose":"Search, filters, view controls, bulk actions, and list actions"},
+    "EmptyState": {"path":"src/components/product/empty-state.tsx","level":"component","purpose":"Actionable empty or recovery state"},
+    "StatStrip": {"path":"src/components/product/stat-strip.tsx","level":"component","purpose":"Peer operational metrics without decorative card repetition"},
+    "Inspector": {"path":"src/components/product/inspector.tsx","level":"component","purpose":"Contextual secondary information beside dominant work"}
+  },
+  "patterns": {
+    "PageShell": {"path":"src/patterns/page-shell.tsx","purpose":"Shared page geometry and header ownership"},
+    "ListPage": {"path":"src/patterns/list-page.tsx","purpose":"Resource index with command region and dominant work surface"},
+    "DetailPage": {"path":"src/patterns/detail-page.tsx","purpose":"Record workspace with optional contextual inspector"},
+    "SettingsPage": {"path":"src/patterns/settings-page.tsx","purpose":"Stable settings navigation with readable configuration sections"}
+  },
+  "rules": [
+    "UI001 arbitrary visual value outside token owners",
+    "UI002 unauthorized color or semantic misuse",
+    "UI003 unauthorized spacing/control dimension",
+    "UI004 unauthorized radius/shadow",
+    "UI005 raw interactive element where approved primitive exists",
+    "UI006 unapproved icon source",
+    "UI007 component creation without registry entry",
+    "UI008 duplicate or near-duplicate component candidate",
+    "UI009 route bypasses applicable shell/pattern",
+    "UI010 hardcoded typography outside type owners",
+    "UI011 hardcoded z-index outside overlay infrastructure",
+    "UI012 critical action available only through hidden interaction",
+    "UI013 missing accessible name/focus behavior",
+    "UI014 motion without token/reduced-motion behavior",
+    "UI015 competing source of truth"
+  ]
+}

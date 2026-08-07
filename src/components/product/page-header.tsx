@@ -1,0 +1,4 @@
+import * as React from "react";
+import { cn } from "../../lib/utils";
+export interface PageHeaderProps { title: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode; meta?: React.ReactNode; className?: string; }
+export function PageHeader({ title, description, actions, meta, className }: PageHeaderProps) { return <header className={cn("flex flex-col gap-[var(--ds-space-4)] border-b border-[var(--ds-border)] pb-[var(--ds-space-4)] md:flex-row md:items-start md:justify-between", className)}><div className="min-w-0"><div className="flex min-w-0 items-center gap-2"><h1 className="truncate text-xl font-semibold tracking-tight text-[var(--ds-fg)]">{title}</h1>{meta}</div>{description ? <div className="mt-1 max-w-3xl text-sm leading-relaxed text-[var(--ds-muted)]">{description}</div> : null}</div>{actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}</header>; }
