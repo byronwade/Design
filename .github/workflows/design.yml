@@ -6,7 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm }
       - run: npm install
-      - run: npm run design:registry
-      - run: npm run design:check
+      - name: Registry completeness
+        run: npm run design:registry
+      - name: Design rules
+        run: npm run design:check
+      - name: Types
+        run: npm run typecheck
+      - name: Specimen render
+        run: npm run design:render
