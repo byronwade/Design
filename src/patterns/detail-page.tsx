@@ -1,0 +1,2 @@
+import * as React from "react"; import { PageBody,PageHeader,PageShell } from "./page-shell";
+export function DetailPage({title,description,actions,children,inspector}:{title:React.ReactNode;description?:React.ReactNode;actions?:React.ReactNode;children:React.ReactNode;inspector?:React.ReactNode}){return <PageShell><PageHeader title={title} description={description} actions={actions}/><PageBody className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]"><div className="min-w-0">{children}</div>{inspector&&<aside className="min-w-0">{inspector}</aside>}</PageBody></PageShell>}

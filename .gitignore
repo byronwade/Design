@@ -1,9 +1,0 @@
-node_modules/
-dist/
-*.tgz
-*.log
-.DS_Store
-.design/cache/*
-!.design/cache/.gitkeep
-.playwright-mcp/
-website/.astro/

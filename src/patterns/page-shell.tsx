@@ -1,0 +1,4 @@
+import * as React from "react"; import { cn } from "../lib/utils";
+export function PageShell({className,...props}:React.ComponentProps<"main">){return <main className={cn("min-w-0 bg-[var(--ds-bg)] text-[var(--ds-fg)]",className)} {...props}/>}
+export function PageHeader({title,description,actions}:{title:React.ReactNode;description?:React.ReactNode;actions?:React.ReactNode}){return <header className="flex min-w-0 items-start justify-between gap-6 px-6 py-5"><div className="min-w-0"><h1 className="text-xl font-semibold tracking-tight">{title}</h1>{description&&<p className="mt-1 max-w-3xl text-sm text-[var(--ds-muted)]">{description}</p>}</div>{actions&&<div className="flex shrink-0 items-center gap-2">{actions}</div>}</header>}
+export function PageBody({className,...props}:React.ComponentProps<"div">){return <div className={cn("min-w-0 px-6 pb-8",className)} {...props}/>}

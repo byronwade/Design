@@ -1,0 +1,4 @@
+import fs from "node:fs"; import path from "node:path";
+const roots=process.argv.slice(2).length?process.argv.slice(2):["src"]; const rules=[["UI002-color",/(?:text|bg|border)-(?:red|blue|green|yellow|purple|pink|orange|gray|slate|zinc)-\d{2,3}/],["UI002-hex",/#[0-9a-fA-F]{3,8}\b/],["UI014-transition-all",/transition-all/],["UI004-radius",/rounded-\[(?!var\()[^\]]+\]/],["UI004-shadow",/shadow-\[(?!var\()[^\]]+\]/]]; let failed=false;
+function walk(p){if(!fs.existsSync(p))return;for(const e of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,e.name);if(e.isDirectory())walk(f);else if(/\.(tsx?|jsx?|css)$/.test(e.name)&&!f.endsWith("src/styles/tokens.css")){const s=fs.readFileSync(f,"utf8");for(const [id,re] of rules)if(re.test(s)){console.error(`${id}: ${f}`);failed=true;}}}}
+for(const r of roots)walk(r);if(failed)process.exit(1);console.log("Design checks OK");

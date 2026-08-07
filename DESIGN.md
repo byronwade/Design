@@ -1,300 +1,289 @@
 ---
-version: alpha
-name: Warm Paper Workbench
-description: A calm, warm, compact visual system for capable professional products across native and web surfaces.
-colors:
-  primary: "#9B4F32"
-  primary-hover: "#7A3F2A"
-  primary-soft: "#F4E5DB"
-  on-primary: "#FFFFFF"
-  canvas: "#F3EEE5"
-  surface: "#FFFDF8"
-  surface-subtle: "#FAF5EC"
-  surface-hover: "#F5EEE3"
-  surface-selected: "#EDE3D5"
-  on-surface: "#2B2723"
-  on-surface-secondary: "#675F57"
-  on-surface-muted: "#766E65"
-  border-soft: "rgba(67, 52, 38, 0.10)"
-  border: "rgba(67, 52, 38, 0.15)"
-  border-strong: "rgba(67, 52, 38, 0.22)"
-  focus: "#7D4936"
-  success: "#356548"
-  success-soft: "#E8F2E7"
-  warning: "#7A5417"
-  warning-soft: "#FFF1D6"
-  error: "#9C3C32"
-  error-soft: "#F9E4E0"
-  info: "#3E6670"
-  info-soft: "#E5F0F1"
-typography:
-  headline-display:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 28px
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
-  headline-lg:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.015em"
-  headline-md:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 20px
-    fontWeight: 600
-    lineHeight: 1.3
-  body-lg:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.5
-  body-md:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.45
-  body-sm:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 13px
-    fontWeight: 400
-    lineHeight: 1.4
-  label-lg:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 1.2
-  label-md:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 13px
-    fontWeight: 500
-    lineHeight: 1.2
-  label-sm:
-    fontFamily: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-    fontSize: 12px
-    fontWeight: 500
-    lineHeight: 1.2
-spacing:
-  1: 4px
-  2: 8px
-  3: 12px
-  4: 16px
-  6: 24px
-  8: 32px
-  12: 48px
-  16: 64px
-rounded:
-  none: 0px
-  sm: 4px
-  md: 6px
-  lg: 8px
-  xl: 10px
-  shell: 12px
-  full: 999px
-components:
-  application-canvas:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.on-surface}"
-  paper-surface:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.4}"
-  paper-surface-subtle:
-    backgroundColor: "{colors.surface-subtle}"
-    textColor: "{colors.on-surface-secondary}"
-  row-hover:
-    backgroundColor: "{colors.surface-hover}"
-    textColor: "{colors.on-surface}"
-  row-selected:
-    backgroundColor: "{colors.surface-selected}"
-    textColor: "{colors.on-surface}"
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.md}"
-    height: 32px
-    padding: 12px
-  button-primary-hover:
-    backgroundColor: "{colors.primary-hover}"
-    textColor: "{colors.on-primary}"
-  button-secondary:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.md}"
-    height: 32px
-    padding: 12px
-  accent-soft:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.primary-hover}"
-  text-secondary:
-    textColor: "{colors.on-surface-secondary}"
-  text-muted:
-    textColor: "{colors.on-surface-muted}"
-  divider-soft:
-    backgroundColor: "{colors.border-soft}"
-    height: 1px
-  divider:
-    backgroundColor: "{colors.border}"
-    height: 1px
-  divider-strong:
-    backgroundColor: "{colors.border-strong}"
-    height: 1px
-  focus-indicator:
-    backgroundColor: "{colors.focus}"
-    size: 2px
-  status-success:
-    backgroundColor: "{colors.success-soft}"
-    textColor: "{colors.success}"
-  status-warning:
-    backgroundColor: "{colors.warning-soft}"
-    textColor: "{colors.warning}"
-  status-error:
-    backgroundColor: "{colors.error-soft}"
-    textColor: "{colors.error}"
-  status-info:
-    backgroundColor: "{colors.info-soft}"
-    textColor: "{colors.info}"
+name: Warm Precision
+status: authoritative
+principle: "Warm precision. Quiet power."
+profiles: [workbench, guided, evidence, showcase]
 ---
 
-## Overview
+# Warm Precision
 
-Warm Paper Workbench is calm, warm, tactile, precise, compact, capable, legible, deliberate, and trustworthy. It supports professional depth without presenting every capability at once. The product should feel like one precision-made sheet of warm paper rather than a stack of unrelated cards.
+This file is a design constitution, not an inspiration board. It defines the decisions agents and humans must preserve when building user-facing software.
 
-In a consuming project, this root file is the single editable design grammar. Generated instructions, compiled packets, schemas, caches, fingerprints, receipts, and agent adapters exist to enforce this file; they do not become competing design truth. Optional screenshots, photos, golden states, and Mobbin-style notes live under `design/references/` when the project owner adds them.
+The system combines durable lessons from Linear, Vercel, Shopify Polaris, Cursor, OpenAI, Apple, shadcn, W3C, and design-engineering research without copying any one company's visual identity.
 
-Use the universal Design Skill before UI work. The Skill calls the same resolver, checker, and verifier as other agents: understand the request, resolve a bounded task packet, build with mapped components and semantic tokens, check source independently, then verify rendered evidence with a receipt. Mobbin-style pattern references may guide surface, flow, pattern, interaction, and state research, but references guide cohesion; they do not override tokens, accessibility, platform behavior, trust, or production mappings.
+## Thesis
 
-The package repository keeps `.design/DESIGN.md` only as a verified internal mirror. Installed projects must not create a second editable `DESIGN.md`.
+The work is visually dominant. Chrome supports it. Information is dense where comparison matters and spacious where comprehension matters. The interface is quiet until action is needed. Depth, motion, and disclosure explain behavior. Warmth keeps dense software comfortable.
 
-## Product Grammar
+A good interface makes the user's job obvious, the next useful action clear, the current state trustworthy, and recovery possible.
 
-Define the product by durable nouns, verbs, roles, surfaces, and consequences rather than by a catalog of screens. A new feature should be inferable from the grammar even when no matching page exists yet.
+## Priority order
 
-- **Product:** capable professional workbench for reviewing, composing, approving, and recovering high-trust interface work.
-- **Primary users:** product owners, designers, frontend implementers, AI agents, and reviewers.
-- **Primary objects:** design contract, task packet, component mapping, visual reference, state, exception, receipt, and baseline.
-- **Core verbs:** understand, resolve, build, check, verify, approve, migrate, and recover.
-- **Target qualities:** calm, warm, precise, compact, legible, tactile, coherent, keyboard-capable, and evidence-backed.
-- **Novel-feature rule:** when a requested feature has no exact precedent, preserve the product nouns, state model, trust language, component intent, tokens, and reference constraints before inventing local structure.
+When requirements compete, protect them in this order:
 
-## Invariant Guidance
+1. Correct meaning, data, permissions, formulas, and user intent.
+2. Accessibility, safety, and recoverability.
+3. Existing product architecture and canonical ownership.
+4. The user's primary job and information hierarchy.
+5. Consistency with tokens, primitives, components, and patterns.
+6. Responsive behavior and input-method quality.
+7. Performance and perceived speed.
+8. Visual polish, motion, and delight.
 
-- Accessibility, safety, legal, privacy, security, and platform requirements cannot be weakened locally.
-- One region has at most one dominant primary action.
-- Links navigate; buttons issue commands; selection controls expose current value.
-- Raw one-off colors, spacing, radius, shadow, typography, and arbitrary utility values are prohibited unless this file records an accepted exception.
-- Component packages are optional adapters. shadcn/ui may be referenced for behavior and vocabulary, but it is not required and never owns product identity.
-- Visual references are optional and project-owned. Do not bundle bulk screenshot or photo sets with the package.
-- Completion, verification, publication, synchronization, collaboration, and deployment claims require revision-bound evidence.
-- Expired exceptions, stale context, missing release evidence categories, unapproved baseline changes, and failed error rules block acceptance.
+## Mechanical hierarchy
 
-## Preferred Guidance
+`tokens → shadcn-based primitives → shared components → page patterns → product pages → verification`
 
-- Prefer compact, integrated work surfaces over separate cards for every section.
-- Prefer semantic tokens and production component variants before creating new primitives.
-- Prefer small approved reference sets that match the surface over broad mood boards.
-- Prefer preserving task context, selection, draft input, filters, and scroll during local mutations.
-- Prefer command paths that can be reached by keyboard, menus, and pointer without duplicating behavior.
-- Prefer direct, verb-first action copy that names the object and result.
-- Prefer low-contrast structure, warm paper surfaces, and scarce clay accent for meaningful commitment.
+Product-page agents normally consume the lower levels. They do not redesign them for feature convenience.
 
-## Open Guidance
+### Level 1 — Tokens
 
-- Local layout composition may be invented when the task is new and all invariant rules remain true.
-- Preferred guidance may change with a recorded reason when a surface has different density, risk, input mode, or audience.
-- New components, recipes, visual-reference families, or tokens may be proposed when existing mappings cannot represent the intent.
-- Screenshots and photos may influence mood, structure, material, and state treatment after their provenance and applicability are recorded.
+Own color, typography, spacing, control size, radius, border, elevation, motion, z-index, and breakpoints. Product code does not introduce parallel values.
 
-## Targets and Sources
+### Level 2 — Primitives
 
-The default browser target is `web-app`; other profiles may be generated from package-owned engine layers when a project actually ships on those surfaces. Responsive web on a phone remains a web target unless the product ships native mobile behavior.
+Buttons, inputs, selection controls, menus, dialogs, sheets, tooltips, tables, tabs, and other accessible interaction infrastructure. Use shadcn-compatible source components as the default base, then normalize them once into project tokens and states.
 
-Semantic token authority lives in this file. Production component authority lives in the consuming product implementation and the mappings recorded in this file. Generated packets under `.design/generated/` are scoped context, not source material for editing.
+shadcn is an implementation substrate, not the visual authority.
 
-## Tokens and Component Sources
+### Level 3 — Components
 
-Use the color, type, spacing, radius, and component roles in the front matter as semantic values. Component libraries may provide accessible behavior, primitives, and examples, but every used component must be restyled and constrained by this grammar.
+Stable combinations such as SearchField, FilterBar, DataTable, EmptyState, Metric, PageHeader, DetailRow, ActivityFeed, CommandMenu, and Status.
 
-Allowed component-source states:
+### Level 4 — Patterns
 
-- **none:** project owns all primitives and mappings.
-- **custom:** project declares local production components.
-- **shadcn reference:** project may inspect shadcn/ui for primitive behavior, not install it as a package requirement unless explicitly declared.
+List page, detail page, settings workbench, dashboard/evidence page, split inspector, inbox, timeline/dispatch, wizard, and other repeated compositions.
 
-## Layout and Navigation
+### Level 5 — Product pages
 
-Application structure is one coherent workbench frame. Global navigation owns product destinations. Object headers own identity and object actions. View bars own sorting, filtering, representation, and saved views. Local modules own local actions. Metadata and secondary evidence belong in inspectors or supporting regions.
+Domain-specific content fills approved patterns. Pages should almost never create new visual primitives.
 
-Responsive behavior changes representation and priority before content becomes cramped. Do not shrink an operational desktop layout until it technically fits; change the structure, hierarchy, or route shape.
+## Constitution
 
-## States and Interaction
+- D-001 Pages use an approved pattern or explicitly record why none applies.
+- D-002 Page-level spacing and shell geometry are owned by patterns, not individual pages.
+- D-003 Product code does not introduce raw colors, arbitrary typography, radii, shadows, z-indexes, or motion values.
+- D-004 Interactive controls use approved primitives. Do not hand-build accessible widget infrastructure for convenience.
+- D-005 New variants belong to the canonical owner and require a semantic reason.
+- D-006 New primitives are explicit design-system work, not incidental feature work.
+- D-007 Registry search is mandatory before component creation.
+- D-008 Critical actions cannot exist only on hover, right click, gesture, or shortcut.
+- D-009 Relevant loading, empty, sparse, dense, validation, error, permission, disabled, optimistic, stale, destructive, and success states are designed.
+- D-010 Existing canonical implementations outrank agent interpretation.
+- D-011 Canonical specimens are protected with screenshot baselines.
+- D-012 When no approved pattern exists, stop feature-level invention and identify the system gap.
 
-Every meaningful surface accounts for default, loading, empty, error, permission, unavailable, disabled, focus-visible, hover, selected, dirty, saving, saved, conflict, and recovery states when applicable. State changes preserve valid work and name what happened.
+## Surface profiles
 
-## Accessibility
+### Workbench
 
-Keyboard path, semantic roles, accessible names, visible focus, contrast, zoom/scaling, reduced motion, and non-pointer alternatives are part of the design definition. Icon-only controls require accessible names and a non-hover path.
+For dense authenticated software: operations, dashboards, editors, administration, finance, scheduling, communication, and developer tools.
 
-## Content and Terminology
+Use stable chrome, strong alignment, compact controls, contextual inspectors, predictable editing, keyboard acceleration, and progressive disclosure. Density is earned by comparison and throughput, not by squeezing everything.
 
-Use sentence case, specific nouns, and verb-first action labels. Avoid vague completion claims. Errors and destructive actions name the object, consequence, retained state, and recovery path.
+### Guided
 
-## Trust and Acceptance
+For mobile, onboarding, checkout, portals, approval, setup, and focused task flows.
 
-Acceptance requires a design receipt with source revision, contract fingerprint, task model, checked rules, rendered surfaces, results, warnings, exceptions, and visual changes. `design verify --mode release` must collect or inspect rendered evidence for accessibility, responsiveness, keyboard/focus behavior, overflow, resolved state-matrix coverage, browser screenshot or static capture evidence, and approved baseline comparison when baselines exist. CI must block stale context, failed error rules, missing evidence categories, missing resolved states, unapproved baseline changes, and expired exceptions.
+Use one clear job at a time, comfortable targets, explicit progress, resilient recovery, and direct feedback. Optimize for interruption and imperfect attention.
 
-## References
+### Evidence
 
-Approved references live under `design/references/` and may include screenshots, photos, golden states, and pattern notes. Register why each reference matters, where it applies, what to preserve, and what not to copy. External observations and ContextDS-style extraction may provide drift evidence, but they never replace this file automatically.
+For reports, proposals, comparisons, benchmarks, calculators, and decision pages.
 
-Projects may add `design/references/manifest.json` when file names and prose are not enough. The manifest records reference kind, source, ownership, license, target platform, surface, flow, component, state, device, confidence, relevance, annotations or focal regions, preservation notes, and do-not-copy limits. `design resolve` selects a bounded 3-8 relevant references for the task and explains why each one applies. A project can also start with zero references; missing references do not block adoption.
+Lead with the reader's question and strongest supported answer. Put alternatives on the same visual basis. Keep assumptions, exact tables, methodology, caveats, and sources available for audit without dominating the first read.
 
-Observed mismatches become system-gap proposals, not automatic edits. Classify a gap as a local exception, mapping defect, missing recipe, missing Skill, or contract defect; write the evidence and proposed target artifact to `.design/receipts/gaps/`; then promote it into this file, a mapping, a recipe, or a Skill only after review.
+### Showcase
 
-## Colors
+For marketing, launches, product storytelling, case studies, and pricing.
 
-Warm cream canvas and warm-white paper replace cool blue-gray application backgrounds. Deep brown-black ink carries hierarchy. The clay accent is scarce and semantic: principal action, current focus, or meaningful selection—not decoration.
+Composition may be cinematic and page-specific, but it remains product-led, evidence-led, accessible, and performance-budgeted. Do not force every page into a centered hero followed by cards. Every substantial page needs an organizing move specific to its subject.
 
-Status color is paired with text, iconography, and clear language. Large saturated status regions are prohibited. Platform profiles may map these semantic roles to native dynamic colors while preserving contrast and intent.
+## Information architecture
 
-## Typography
+Start with the user's job, not the document or route category. Identify:
 
-Use the platform’s high-quality system sans when Inter is unavailable or inappropriate. Preserve the role, hierarchy, optical size, weight, leading, and measure rather than forcing identical glyph metrics across platforms.
+- who is here;
+- what they need to understand or do;
+- the primary object;
+- the primary action;
+- what state could block it;
+- what evidence affects trust;
+- what must be visible immediately;
+- what can be progressively disclosed.
 
-Use sentence case. Keep long-form reading columns near 720–800px. Use tabular numerals for dates, counts, progress, and metrics. Avoid tiny muted text, decorative display type, and excessive boldness.
+Every section answers a new question. Remove repeated summaries at equal prominence.
 
 ## Layout
 
-Use a 4px fine grid and an 8px dominant rhythm. Compress repeated operational work; relax navigation and reading. Repeated baselines, widths, and metadata zones are strict even when borders are soft.
+Every object aligns to a deliberate edge, baseline, grid line, or optical center. Let CSS grid, flexbox, intrinsic sizing, and normal flow do layout work before JavaScript measurement.
 
-A control’s placement communicates scope. Application controls live in global navigation; object actions live beside object identity; representation controls live in a view bar; local actions live in their module; metadata lives in an inspector; temporary choice lives in an overlay.
+Use space to communicate relationships. A gap has one owner. Do not repair weak grouping with random margins.
 
-## Elevation & Depth
+Operational tables, boards, timelines, maps, and editors may use the full work surface. Reading and focused forms use constrained measures. Do not strand dense evidence in narrow columns merely to preserve decorative whitespace.
 
-Persistent structure stays planar. Meaningful paper surfaces receive a subtle warm paper shadow. Tactile controls may use a shallow bevel. Menus, previews, sheets, and dialogs receive the strongest—but still restrained—floating depth.
+Responsive design recomposes. It does not merely shrink desktop. Preserve readable type, usable targets, primary action access, and meaningful horizontal scrolling where the work is inherently horizontal.
 
-A shadow belongs to the highest meaningful surface in a local stack. Nested cards must not each create another elevation layer.
+## Density
 
-## Shapes
+Compress the work; relax the navigation and explanation around it.
 
-Radii communicate scale: 4px for micro elements, 6px for compact controls, 8px for standard components, 10px for paper surfaces, and 12px for application shells. Full rounding is reserved for pills, avatars, and controls whose behavior is inherently capsule-shaped.
+High density: tables, ledgers, boards, schedules, inboxes, timelines.
+Moderate density: detail workspaces, inspectors, conversations.
+Low density: onboarding, auth, focused settings, guided tasks, narrative evidence.
 
-Integrated toolbar, body, and footer regions share one outer clipping, border, radius, and shadow owner. Internal corners remain square.
+Do not make every region equally dense or equally sparse.
 
-## Components
+## Typography
 
-Primary buttons commit or advance the principal task of one region. A region has at most one primary action. Repeated rows and cards do not each receive a primary button. Secondary, tertiary, ghost, icon, danger, and link variants are selected by intent, scope, risk, and frequency—not visual preference.
+Typography establishes hierarchy before surfaces or color.
 
-Rows, boards, timelines, inspectors, forms, menus, previews, and overlays follow the component and pattern contracts compiled into the selected target. `DESIGN.md` maps those intents to actual production APIs, variants, stories, tests, and approved design references. Native profiles may replace a visual primitive with the platform-standard control while preserving semantic role and product identity.
+Use a small, named type scale. Equivalent peers share size, weight, line-height, and numeric treatment. Use tabular numerals for aligned comparisons. Use monospace only for code, commands, paths, timestamps, and operational identifiers.
 
-Component libraries are optional adapters. shadcn/ui may be used as an approved starter vocabulary when a project declares it, but the design contract must also work with custom components, another library, native platform controls, or no component package.
+Body copy remains comfortably readable. Rewrite before shrinking. Sentence case is the default. Avoid decorative all-caps labels and unnecessary eyebrow text.
 
-## Do's and Don'ts
+## Color
 
-**Do:** preserve context; use progressive disclosure; keep one dominant action per region; make state and consequence explicit; align repeated information; provide keyboard and assistive-technology access; transform representations at constrained widths; use applicable approved visual references; use the universal Design Skill; test realistic content and failure states; resolve, check, and verify after authored design changes.
+Color communicates brand, state, risk, selection, focus, or data category. It is not filler.
 
-**Don't:** use gradients decoratively; create a card for every section; combine every control scope into one toolbar; invent one-off spacing or radius values; require shadcn/ui or any component package unless the project declares it; bundle bulk photo sets with the contract; center operational forms; use accent color as decoration; imitate native chrome in a browser; shrink desktop layouts until they technically fit; hide destructive consequence; animate high-frequency keyboard actions merely for flourish; edit `.design/generated/` directly.
+Use semantic tokens. Never rely on color alone. Neutral surfaces carry most structure. Accent is scarce. Status colors remain semantically distinct from brand.
+
+Light and dark themes preserve hierarchy rather than mechanically invert values.
+
+## Depth and surfaces
+
+Persistent structure is mostly planar. Use alignment, spacing, tonal separation, and crisp borders first.
+
+Use depth tactically for interaction and overlap: menus, popovers, dialogs, sheets, floating controls, and objects that genuinely sit above another surface. Layered shadows should mimic ambient and direct light rather than one heavy blur.
+
+A card is justified when containment communicates independent state, selection, interaction, or grouping. Do not wrap every section in a card.
+
+Nested radii remain concentric. Child radius does not visually exceed its parent.
+
+## Controls and forms
+
+Controls must feel tactile without becoming ornamental.
+
+- Labels are persistent and specific.
+- Primary actions use concrete verbs.
+- Help sits inline before it becomes a tooltip.
+- Validation explains the fix, not only the failure.
+- Destructive actions are clearly separated and recoverable where practical.
+- Disabled states do not replace explanations.
+- Mobile inputs remain comfortable and avoid tiny text.
+
+## Tables and data
+
+Tables are tools for scanning and exact lookup. Text columns align left; numeric columns and headers align right. Use consistent units and precision. Keep status, owner, date, amount, and next-action placement predictable.
+
+Charts exist only when a relationship becomes faster to understand visually. Prefer position and length on common scales for quantitative comparison. Provide direct labels and an exact table or text alternative for material data.
+
+## Progressive disclosure
+
+Keep the primary path visible. Secondary capability can move into popovers, inspectors, drawers, context menus, hover controls, or command palettes when the user can still discover and access it another way.
+
+Typical commitment ladder:
+
+`row/card → preview → inspector/split view → full object → fullscreen editing`
+
+Contextual does not mean secret.
+
+## Interaction
+
+Keyboard works everywhere it reasonably can. Focus is visible and distinct from selection. Native semantics come before ARIA. Critical actions have visible and keyboard-operable paths.
+
+Hover may accelerate but cannot own essential functionality. Right-click and shortcuts are accelerators. Dragging has a non-drag alternative when dragging is not essential.
+
+State changes update the smallest region capable of expressing the change while preserving location and context.
+
+## Motion
+
+Motion explains state change, continuity, spatial relationship, direct manipulation, or rare delight. It is rejected when it is merely decoration.
+
+Before adding motion, evaluate frequency, purpose, duration, interruption behavior, input method, performance, and reduced-motion behavior.
+
+Technique ladder: CSS transition → `@starting-style` → CSS keyframes → Web Animations API → approved motion library for springs, gestures, layout transitions, or coordinated exit behavior.
+
+Prefer transform and opacity. Never use `transition: all`. High-frequency keyboard actions are usually instant. Menus and tooltips are fast. Dialogs and drawers may be slightly slower. Storytelling motion can be longer only when comprehension benefits.
+
+Gesture motion tracks the pointer directly, preserves grab offset, remains interruptible, and uses velocity or spring behavior only when it improves physical continuity. Reduced motion removes or substitutes large positional, zoom, blur, parallax, and repetitive movement.
+
+## Accessibility
+
+Accessibility is architecture, not a final audit.
+
+Use semantic HTML. Follow established WAI-ARIA interaction patterns when native elements are insufficient. Ensure complete keyboard operation, visible focus, focus restoration, labels, accessible names, non-color state cues, zoom/reflow, reduced motion, and text scaling.
+
+Pointer targets meet WCAG 2.2 minimum sizing/spacing. Touch-first controls should generally target 44×44 CSS px or the platform's recommended comfortable size.
+
+## Writing
+
+Interface copy is part of the design system.
+
+Prefer active voice, concrete verbs, stable nouns, concise sentences, numerals for counts, and locale-aware formatting. A button says what it does: `Save API key` beats `Continue`.
+
+Errors explain what happened and how to recover. Empty states explain why the area is empty and what the user can do next. Avoid filler, vague praise, internal implementation language, and marketing tone inside operational workflows.
+
+## AI surfaces
+
+AI should appear where it reduces work, not because the product contains AI.
+
+Simple requests can remain conversational. When the task requires editing, comparison, revision, selection, structured interaction, or persistent state, open the appropriate workspace, inspector, editor, or tool.
+
+Generated content must preserve user control, editability, history, provenance when material, and clear failure/retry behavior.
+
+## Canonical specimen library
+
+Every consuming application should expose a development-only `/design-system` or equivalent route with production-realistic examples of tokens, primitives, components, patterns, and complete canonical screens.
+
+Do not use toy lorem-ipsum specimens as the only reference. Maintain gold-standard screens such as a canonical list, detail page, settings page, dashboard/evidence view, dialog, empty state, and mobile/guided flow.
+
+Pair each gold standard with:
+
+1. rendered implementation — how it is built;
+2. approved screenshot baseline — how it should look;
+3. concise rationale — why the pattern exists and what may vary.
+
+## Visual regression
+
+Protect canonical components and pages with Playwright or equivalent screenshots at representative desktop and narrow viewports. Appearance changes become explicit review decisions instead of silent drift.
+
+Visual regression complements, not replaces, semantic, interaction, accessibility, unit, and end-to-end tests.
+
+## AI design linting
+
+Recommended rule families:
+
+- UI001 arbitrary visual value outside token owners;
+- UI002 unauthorized color or semantic misuse;
+- UI003 unauthorized spacing/control dimension;
+- UI004 unauthorized radius/shadow;
+- UI005 raw interactive element where an approved primitive exists;
+- UI006 unapproved icon source;
+- UI007 component creation without registry entry;
+- UI008 duplicate or near-duplicate component candidate;
+- UI009 route bypasses an applicable shell/pattern;
+- UI010 hardcoded font value outside type owners;
+- UI011 hardcoded z-index outside overlay infrastructure;
+- UI012 critical action available only through hidden interaction;
+- UI013 missing accessible name/focus behavior;
+- UI014 motion without token/reduced-motion behavior;
+- UI015 competing source of truth.
+
+Baseline existing debt, block new violations, then ratchet the baseline downward as affected code is touched.
+
+## Design workflow
+
+For substantial work:
+
+1. Frame the user and job.
+2. Classify the surface profile.
+3. Inventory reachable states and input methods.
+4. Inspect the project profile, registry, canonical specimens, and comparable production screens.
+5. Search before creating.
+6. Name the closest page pattern.
+7. Compare materially different composition hypotheses when the structure is unresolved.
+8. Implement the smallest coherent solution.
+9. Render realistic sparse, normal, dense, error, and narrow states.
+10. Review keyboard, touch, focus, reduced motion, accessibility tree, and performance shape.
+11. Run structural
