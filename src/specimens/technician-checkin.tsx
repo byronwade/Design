@@ -146,7 +146,7 @@ function ServiceStateOption({
 }) {
   const id = React.useId();
   return (
-    <div className="flex min-h-[var(--ds-control-touch)] items-start gap-[var(--ds-space-3)] rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] p-[var(--ds-space-3)]">
+    <div className="flex min-h-[var(--ds-control-touch)] items-start gap-[var(--ds-space-3)] rounded-[var(--ds-radius-control)] border border-[var(--ds-border-control)] p-[var(--ds-space-3)]">
       <RadioGroupItem id={id} value={value} className="mt-0.5 size-5" />
       <div className="min-w-0">
         <Label htmlFor={id}>{label}</Label>

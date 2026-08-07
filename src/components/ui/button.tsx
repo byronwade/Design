@@ -18,7 +18,7 @@ const buttonVariants = cva(
         primary:
           "bg-[var(--ds-accent)] text-[var(--ds-accent-fg)] shadow-[var(--ds-shadow-raised)] hover:bg-[var(--ds-accent-hover)]",
         secondary:
-          "border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:border-[var(--ds-border-strong)] hover:bg-[var(--ds-surface-subtle)]",
+          "border border-[var(--ds-border-control)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:border-[var(--ds-border-strong)] hover:bg-[var(--ds-surface-subtle)]",
         ghost: "text-[var(--ds-fg)] hover:bg-[var(--ds-surface-subtle)]",
         destructive:
           "bg-[var(--ds-danger)] text-[var(--ds-danger-fg)] hover:bg-[var(--ds-danger-hover)]",

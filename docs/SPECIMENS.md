@@ -36,9 +36,25 @@ Without the `mayVary` / `mustNotVary` split, every reuse is a guess, and the gue
 
 Not every screen reaches every state. Declare the ones it does; the check enforces that the declaration exists, not that it is maximal.
 
-## Mounting the library
+## The harness
 
-Iterate the manifest in a development-only route. No specimen-specific wiring — a new specimen appears the moment it is added to the array.
+`npm run harness:dev` serves the specimen library at `http://localhost:5199`. It is the `/design-system` route, built from the system's own primitives.
+
+Every piece of state that affects what is rendered lives in the URL, so any view is addressable:
+
+| Param | Values | Meaning |
+| --- | --- | --- |
+| `specimen` | manifest id | which screen |
+| `state` | a declared state | which state of it |
+| `theme` | `light` \| `dark` | which palette |
+| `chrome` | `off` | render the specimen alone, no harness UI |
+| `capture` | `1` | apply screenshot-only neutralizations |
+
+That is also why the screenshot suite needs no hooks into the app: every baseline has an address a human can open to see exactly what the machine compared.
+
+`capture=1` releases `position: sticky` and hides carets. Both are capture artifacts, not design: a full-page screenshot expands the viewport to the document height, which strands sticky elements in the middle of the page, and a blinking caret flips pixels between otherwise identical runs. Sticky *behavior* is therefore not covered by screenshots.
+
+To mount the library inside a consuming product instead, iterate the manifest in a development-only route:
 
 ```tsx
 // app/design-system/[id]/page.tsx — development builds only
@@ -50,43 +66,48 @@ export function generateStaticParams() {
 
 export default function SpecimenPage({ params }: { params: { id: string } }) {
   const specimen = getSpecimen(params.id);
-  if (!specimen) return null;
-
-  return (
-    <>
-      {specimen.states.map((state) => (
-        <section key={state} data-specimen={specimen.id} data-state={state}>
-          {specimen.render(state)}
-        </section>
-      ))}
-    </>
-  );
+  return specimen ? specimen.render("default") : null;
 }
 ```
 
 Keep the route out of production builds. It ships realistic-looking data, and a specimen that leaks into production is a support ticket waiting to happen.
 
-## Screenshot baselines
+## What protects a specimen
 
-The manifest is the test matrix. Enumerate it rather than maintaining a parallel list:
+`npm run design:visual` runs three suites over the manifest. None of them replaces the others.
 
-```ts
-for (const specimen of specimens) {
-  for (const state of specimen.states) {
-    for (const viewport of specimen.viewports) {
-      test(`${specimen.id}-${state}-${viewport}`, async ({ page }) => {
-        await page.setViewportSize(VIEWPORTS[viewport]);
-        await page.goto(`/design-system/${specimen.id}?state=${state}`);
-        await expect(page).toHaveScreenshot(`${specimen.id}-${state}-${viewport}.png`);
-      });
-    }
-  }
-}
+| Suite | Covers | Blind to |
+| --- | --- | --- |
+| appearance | spacing, type, borders, radii, composition, theme | behavior, semantics |
+| layout | no page scrolls horizontally, at every state and viewport | anything visual |
+| accessibility | axe WCAG 2.0/2.1/2.2 A and AA, in both themes | keyboard order, focus restoration |
+
+The layout suite exists because of a real bug it caught: an `sr-only` label inside a table escaped its scroll container — absolutely positioned elements resolve against the nearest *positioned* ancestor, and there wasn't one — and silently widened the page at narrow viewports. Nothing visible was out there, so no screenshot review would have found it.
+
+`npm run design:contrast` complements the axe run. Axe only sees pairs that happen to appear in a specimen; the contrast check verifies every pair the tokens *declare*, in both themes, without a browser.
+
+## Baselines
+
+Baseline names are `{specimen}-{state}-{viewport}-{theme}.png`, stored in `tests/baselines/`.
+
+The matrix is deliberate, not exhaustive — see the reasoning in `tests/specimen-matrix.ts`. Every declared state is captured at the specimen's primary viewport; the default state is captured at every declared viewport in both themes. Capturing the full cross product would produce hundreds of images that all fail together whenever a token moves, which teaches reviewers to approve diffs without reading them.
+
+Determinism is engineered, not hoped for:
+
+- The Playwright version is pinned **exactly**, so every environment resolves the same Chromium build. A different build is a different rasterizer.
+- The harness pins a webfont, so `system-ui` never resolves to whatever the host has installed. This is a testing decision; `--ds-font-sans` is still the token a product overrides.
+- Reduced motion is forced, animations are disabled at capture, and `scale: "css"` keeps images at 1x.
+
+To regenerate after an intended change:
+
+```bash
+npm run design:baselines    # rewrites tests/baselines/
+npm run design:visual       # must pass immediately afterward
 ```
 
-Baseline names are `{specimen}-{state}-{viewport}.png`. Follow `docs/VISUAL_REGRESSION.md` for deterministic fonts, disabled animation, and fixed clocks.
+Run the second command. A suite that only passes while regenerating is not protecting anything.
 
-A changed baseline is a design decision. The review states which decision changed and why — "screenshots updated" is not a reason.
+A changed baseline is a design decision. State which decision changed and why — "screenshots updated" is not a reason. If the change touches a specimen's `mustNotVary` list, that list needs updating too, and that is a bigger conversation than a diff.
 
 ## Adding or changing a specimen
 

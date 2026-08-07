@@ -16,3 +16,21 @@ Accessibility is architecture, not a final audit.
 - Test the accessibility tree and real keyboard paths, not only static lint output.
 
 Accessible behavior is part of the primitive contract. Product pages should not need to reinvent it.
+
+## What is checked mechanically
+
+`npm run design:visual` runs axe over every specimen state in both themes (WCAG 2.0/2.1/2.2 A and AA). `npm run design:contrast` verifies every foreground/background pair the tokens declare, which axe cannot do — axe only sees pairs that happen to appear on screen.
+
+Both were added after they found real defects, not as ceremony. The first run flagged 17 failing surfaces:
+
+- `--ds-muted` cleared 4.5:1 on white and failed on every tinted surface — status alerts, selected rows, subtle panels.
+- The dark accent badge failed on its own tint, because the dark palette had been derived by moving lightness rather than by re-checking the pairs.
+- Control boundaries sat near 2:1, well under the 3:1 that WCAG 1.4.11 asks of a component boundary.
+
+The last one produced a token: `--ds-border-control` for the boundary of an interactive control, kept distinct from `--ds-border`, which only groups and separates and may stay quiet. A separator and an input edge carry different obligations.
+
+## What is not checked mechanically
+
+Automated passes catch a minority of real problems. Keyboard order, focus restoration after a dialog closes, screen-reader phrasing, and whether an error message actually tells someone how to recover all need a person. Sticky positioning is released during screenshot capture, so focus-obscured-by-sticky-content is specifically not covered by these suites.
+
+A green axe run means nothing was caught, not that nothing is wrong.

@@ -58,7 +58,9 @@ export function ListPage({
             {selection}
           </div>
         )}
-        <div className="min-w-0 overflow-hidden rounded-[var(--ds-radius-surface)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
+        {/* `relative` so absolutely positioned descendants are clipped here
+            rather than resolving against the viewport (see `Table`). */}
+        <div className="relative min-w-0 overflow-hidden rounded-[var(--ds-radius-surface)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
           {children}
         </div>
         {footer && (

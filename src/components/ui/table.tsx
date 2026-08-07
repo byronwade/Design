@@ -8,10 +8,17 @@ import { cn } from "../../lib/utils";
  *
  * The wrapper owns horizontal overflow so dense operational data keeps its
  * meaningful horizontal scroll instead of being wrapped into unreadable rows.
+ *
+ * `relative` is load-bearing, not decorative. An absolutely positioned
+ * descendant — an `sr-only` column label, a positioned indicator — resolves
+ * against the nearest positioned ancestor, and if there is none it resolves
+ * against the viewport and escapes this container's clipping entirely. The
+ * visible symptom is a page that scrolls sideways at narrow widths for no
+ * apparent reason, with nothing visible out there to explain it.
  */
 export function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div className="min-w-0 overflow-x-auto">
+    <div className="relative min-w-0 overflow-x-auto">
       <table
         className={cn("w-full caption-bottom border-collapse text-sm", className)}
         {...props}

@@ -5,11 +5,17 @@
   "type": "module",
   "description": "Universal shadcn-based design SDK and AI design governance system.",
   "scripts": {
+    "harness:dev": "vite",
+    "harness:build": "vite build",
+    "harness:preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "design:check": "node scripts/design-check.mjs",
+    "design:check": "node scripts/design-check.mjs src harness",
     "design:registry": "node scripts/validate-registry.mjs",
+    "design:contrast": "node scripts/contrast-check.mjs",
     "design:render": "tsx scripts/render-smoke.tsx",
-    "design:verify": "npm run design:registry && npm run design:check && npm run typecheck && npm run design:render"
+    "design:visual": "playwright test",
+    "design:baselines": "playwright test --update-snapshots",
+    "design:verify": "npm run design:registry && npm run design:check && npm run design:contrast && npm run typecheck && npm run design:render"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.11",
@@ -30,12 +36,19 @@
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@playwright/test": "1.56.1",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3",
     "tsx": "^4.23.11",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1"
   },
   "peerDependencies": {
     "react": ">=18",

@@ -14,8 +14,9 @@ This repository exists to make design mechanically consistent across projects. A
 6. `src/patterns/*` — approved page composition.
 7. `src/specimens/*` — canonical screens with realistic data, full state matrices, and the reasoning behind them.
 8. `registry.json` — machine-readable discovery, including recorded gaps.
-9. `docs/*` — focused writing, interaction, accessibility, specimen, and research guidance.
-10. `AGENTS.md` — AI operating protocol.
+9. `tests/baselines/*` — visual evidence. A diff here is a design decision.
+10. `docs/*` — focused writing, interaction, accessibility, specimen, and research guidance.
+11. `AGENTS.md` — AI operating protocol.
 
 ## Core rule
 
@@ -31,17 +32,29 @@ This repository exists to make design mechanically consistent across projects. A
 
 **Specimens** — work orders index, work order detail, dispatch settings, revenue evidence, technician check-in. Each renders its own loading, empty, no-results, error, and dense states. See `docs/SPECIMENS.md`.
 
+## The specimen library
+
+```bash
+npm run harness:dev       # the /design-system route at localhost:5199
+```
+
+Specimen, state, theme, and chrome all live in the URL, so every view — including every screenshot baseline — has an address you can open. The harness is built from the system's own primitives, because a design-system browser that invents its own buttons is evidence against the system it documents.
+
 ## Verification
 
 ```bash
 npm run design:registry   # registry completeness, both directions
 npm run design:check      # token, primitive, motion, and a11y-adjacent rules
+npm run design:contrast   # every declared color pair, both themes, against WCAG
 npm run typecheck         # primitive and specimen contracts
 npm run design:render     # every specimen, in every state it declares, actually mounts
-npm run design:verify     # all four
+npm run design:verify     # all five, no browser needed
+
+npm run design:visual     # appearance, layout, and axe over the specimen matrix
+npm run design:baselines  # regenerate screenshots after an intended change
 ```
 
-`design:registry` fails when a UI file exists without a registry entry, so a component cannot be created invisibly. `design:check` fails on raw colors, arbitrary radii and shadows, stacking values outside the token scale, raw pixel dimensions, `transition: all`, unapproved icon sources, and hand-built controls in patterns and specimens.
+`design:registry` fails when a UI file exists without a registry entry, so a component cannot be created invisibly. `design:check` fails on raw colors, arbitrary radii and shadows, stacking values outside the token scale, raw pixel dimensions, `transition: all`, unapproved icon sources, and hand-built controls in patterns and specimens. `design:visual` additionally asserts that no specimen scrolls horizontally at any declared viewport — a failure class that neither types nor screenshots catch on their own.
 
 ## Adoption
 

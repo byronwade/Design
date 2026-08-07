@@ -10,16 +10,22 @@ const badgeVariants = cva(
   ),
   {
     variants: {
+      // Tones carry a tinted border rather than a transparent one so the badge
+      // keeps its shape on a tinted background. A danger badge on a selected
+      // row is the case that fails: selection tint and status tint sit at
+      // almost the same lightness, and without the border the pill dissolves
+      // into the row and the status reads as loose red text.
       tone: {
         neutral:
           "border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] text-[var(--ds-muted)]",
         accent:
-          "border-transparent bg-[var(--ds-accent-surface)] text-[var(--ds-accent)]",
+          "border-[var(--ds-accent)]/25 bg-[var(--ds-accent-surface)] text-[var(--ds-accent)]",
         success:
-          "border-transparent bg-[var(--ds-success-surface)] text-[var(--ds-success)]",
+          "border-[var(--ds-success)]/25 bg-[var(--ds-success-surface)] text-[var(--ds-success)]",
         warning:
-          "border-transparent bg-[var(--ds-warning-surface)] text-[var(--ds-warning)]",
-        danger: "border-transparent bg-[var(--ds-danger-surface)] text-[var(--ds-danger)]",
+          "border-[var(--ds-warning)]/30 bg-[var(--ds-warning-surface)] text-[var(--ds-warning)]",
+        danger:
+          "border-[var(--ds-danger)]/25 bg-[var(--ds-danger-surface)] text-[var(--ds-danger)]",
       },
     },
     defaultVariants: { tone: "neutral" },

@@ -12,7 +12,29 @@ jobs:
         run: npm run design:registry
       - name: Design rules
         run: npm run design:check
+      - name: Token contrast
+        run: npm run design:contrast
       - name: Types
         run: npm run typecheck
       - name: Specimen render
         run: npm run design:render
+
+  specimens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm install
+      # The Playwright version is pinned exactly in package.json so this
+      # installs the same Chromium build the baselines were captured with.
+      # An unpinned install is a different rasterizer and a false failure.
+      - run: npx playwright install --with-deps chromium
+      - name: Appearance, layout, and accessibility
+        run: npm run design:visual
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: specimen-report
+          path: playwright-report/
+          retention-days: 14

@@ -148,6 +148,41 @@ export function DispatchSettingsSpecimen({ state = "default" }: { state?: Specim
       </SettingsSection>
 
       <SettingsSection
+        id="assignment"
+        title="Assignment notes"
+        description="Shown to dispatchers when they assign a job in this branch."
+        footer={
+          <div className="ml-auto flex items-center gap-[var(--ds-space-2)]">
+            <Button variant="ghost">Discard</Button>
+            <Button variant="primary">Save notes</Button>
+          </div>
+        }
+      >
+        <Field>
+          <FieldLabel>Dispatcher guidance</FieldLabel>
+          <FieldControl>
+            <Textarea
+              className="max-w-[var(--ds-measure-form)]"
+              rows={4}
+              defaultValue={
+                "Medical sites require a badged technician. Check the agreement tier before promising same-day service."
+              }
+            />
+          </FieldControl>
+          <FieldDescription>Plain text, up to 500 characters.</FieldDescription>
+        </Field>
+        <div className="flex items-start gap-[var(--ds-space-3)]">
+          <Checkbox id="require-ack" defaultChecked />
+          <div className="min-w-0">
+            <Label htmlFor="require-ack">Require dispatchers to acknowledge this guidance</Label>
+            <p className="mt-1 text-sm text-[var(--ds-muted)]">
+              Asked once per shift, not once per job.
+            </p>
+          </div>
+        </div>
+      </SettingsSection>
+
+      <SettingsSection
         id="notifications"
         title="Notifications"
         description="These take effect immediately — there is nothing to save."
@@ -194,41 +229,6 @@ export function DispatchSettingsSpecimen({ state = "default" }: { state?: Specim
             <Input className="max-w-[var(--ds-measure-form)]" placeholder="Seattle" />
           </FieldControl>
         </Field>
-      </SettingsSection>
-
-      <SettingsSection
-        id="assignment"
-        title="Assignment notes"
-        description="Shown to dispatchers when they assign a job in this branch."
-        footer={
-          <div className="ml-auto flex items-center gap-[var(--ds-space-2)]">
-            <Button variant="ghost">Discard</Button>
-            <Button variant="primary">Save notes</Button>
-          </div>
-        }
-      >
-        <Field>
-          <FieldLabel>Dispatcher guidance</FieldLabel>
-          <FieldControl>
-            <Textarea
-              className="max-w-[var(--ds-measure-form)]"
-              rows={4}
-              defaultValue={
-                "Medical sites require a badged technician. Check the agreement tier before promising same-day service."
-              }
-            />
-          </FieldControl>
-          <FieldDescription>Plain text, up to 500 characters.</FieldDescription>
-        </Field>
-        <div className="flex items-start gap-[var(--ds-space-3)]">
-          <Checkbox id="require-ack" defaultChecked />
-          <div className="min-w-0">
-            <Label htmlFor="require-ack">Require dispatchers to acknowledge this guidance</Label>
-            <p className="mt-1 text-sm text-[var(--ds-muted)]">
-              Asked once per shift, not once per job.
-            </p>
-          </div>
-        </div>
       </SettingsSection>
     </SettingsPage>
   );

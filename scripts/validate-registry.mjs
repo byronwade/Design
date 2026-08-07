@@ -20,6 +20,7 @@ const EXEMPT = new Set([
   "src/specimens/index.tsx",
   "src/specimens/types.ts",
   "src/specimens/fixtures.ts",
+  "src/specimens/viewports.ts",
 ]);
 
 /** Directories whose UI-defining files must appear in the registry. */

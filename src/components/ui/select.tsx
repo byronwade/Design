@@ -27,7 +27,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       className={cn(
         "flex h-[var(--ds-control-md)] w-full min-w-0 items-center justify-between gap-[var(--ds-space-2)]",
-        "rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]",
+        "rounded-[var(--ds-radius-control)] border border-[var(--ds-border-control)] bg-[var(--ds-surface)]",
         "px-3 text-sm text-[var(--ds-fg)]",
         "transition-[border-color,box-shadow] duration-[var(--ds-motion-fast)] ease-[var(--ds-ease-out)]",
         "hover:border-[var(--ds-border-strong)]",

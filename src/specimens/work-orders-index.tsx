@@ -267,7 +267,8 @@ export function WorkOrdersIndexSpecimen({ state = "default" }: { state?: Specime
                     onCheckedChange={() => toggleRow(row.id)}
                   />
                 </TableCell>
-                <TableCell>
+                {/* An identifier never wraps — it stops being one identifier. */}
+                <TableCell className="whitespace-nowrap">
                   <a
                     href={`#${row.id}`}
                     className="font-medium underline-offset-2 hover:underline"

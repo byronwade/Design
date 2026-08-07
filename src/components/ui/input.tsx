@@ -11,7 +11,7 @@ export function Input({ className, ...props }: React.ComponentProps<"input">) {
     <input
       className={cn(
         "h-[var(--ds-control-md)] w-full min-w-0 rounded-[var(--ds-radius-control)]",
-        "border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 text-sm text-[var(--ds-fg)]",
+        "border border-[var(--ds-border-control)] bg-[var(--ds-surface)] px-3 text-sm text-[var(--ds-fg)]",
         "placeholder:text-[var(--ds-muted)]",
         "transition-[border-color,box-shadow] duration-[var(--ds-motion-fast)] ease-[var(--ds-ease-out)]",
         "hover:border-[var(--ds-border-strong)]",

@@ -28,7 +28,7 @@ export function RadioGroupItem({
     <RadioGroupPrimitive.Item
       className={cn(
         "peer size-4 shrink-0 rounded-[var(--ds-radius-pill)]",
-        "border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]",
+        "border border-[var(--ds-border-control)] bg-[var(--ds-surface)]",
         "transition-[border-color] duration-[var(--ds-motion-fast)] ease-[var(--ds-ease-out)]",
         "hover:border-[var(--ds-accent)]",
         "data-[state=checked]:border-[var(--ds-accent)]",

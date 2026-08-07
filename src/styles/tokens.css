@@ -21,9 +21,17 @@
   --ds-surface: oklch(0.995 0.003 75);
   --ds-surface-subtle: oklch(0.965 0.007 75);
   --ds-surface-overlay: oklch(0.995 0.003 75);
-  --ds-muted: oklch(0.55 0.012 55);
+  --ds-muted: oklch(0.52 0.012 55);
+  /*
+   * Three borders, because they carry different obligations.
+   * `border` groups and separates — decorative, may stay quiet.
+   * `border-control` is the boundary of an interactive control and must meet
+   * WCAG 1.4.11 (3:1) against every surface it sits on.
+   * `border-strong` is the emphasis step above it: hover, and filled tracks.
+   */
   --ds-border: oklch(0.89 0.008 70);
-  --ds-border-strong: oklch(0.78 0.012 65);
+  --ds-border-control: oklch(0.635 0.012 65);
+  --ds-border-strong: oklch(0.58 0.012 65);
 
   /* Accent — scarce, reserved for primary action, selection, and focus */
   --ds-accent: oklch(0.53 0.11 45);
@@ -99,14 +107,15 @@
   --ds-surface: oklch(0.205 0.009 55);
   --ds-surface-subtle: oklch(0.235 0.009 55);
   --ds-surface-overlay: oklch(0.245 0.009 55);
-  --ds-muted: oklch(0.66 0.01 65);
+  --ds-muted: oklch(0.675 0.01 65);
   --ds-border: oklch(0.29 0.01 55);
-  --ds-border-strong: oklch(0.38 0.012 55);
+  --ds-border-control: oklch(0.526 0.012 55);
+  --ds-border-strong: oklch(0.58 0.012 55);
 
   --ds-accent: oklch(0.65 0.11 45);
   --ds-accent-hover: oklch(0.71 0.11 45);
   --ds-accent-fg: oklch(0.17 0.008 55);
-  --ds-accent-surface: oklch(0.28 0.045 45);
+  --ds-accent-surface: oklch(0.26 0.045 45);
 
   --ds-danger: oklch(0.7 0.16 27);
   --ds-danger-hover: oklch(0.76 0.15 27);
@@ -117,7 +126,7 @@
   --ds-warning: oklch(0.79 0.13 80);
   --ds-warning-surface: oklch(0.3 0.05 80);
 
-  --ds-selected: oklch(0.28 0.045 45);
+  --ds-selected: oklch(0.26 0.045 45);
   --ds-scrim: oklch(0.12 0.008 55 / 0.6);
 
   --ds-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.44), 0 2px 8px rgb(0 0 0 / 0.32);
