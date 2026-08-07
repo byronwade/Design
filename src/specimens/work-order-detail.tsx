@@ -36,6 +36,12 @@ import {
   TableRow,
 } from "../components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../components/ui/tooltip";
 import { DetailPage } from "../patterns/detail-page";
 import { formatCents, workOrderActivity, workOrderLineItems } from "./fixtures";
 import type { SpecimenState } from "./types";
@@ -74,7 +80,8 @@ export function WorkOrderDetailSpecimen({ state = "default" }: { state?: Specime
   }
 
   return (
-    <DetailPage
+    <TooltipProvider>
+      <DetailPage
       eyebrow={
         <a href="#work-orders" className="inline-flex items-center gap-1 hover:underline">
           <ChevronLeft aria-hidden className="size-4" />
@@ -94,9 +101,20 @@ export function WorkOrderDetailSpecimen({ state = "default" }: { state?: Specime
       }
       actions={
         <>
-          <Button variant="ghost" size="icon" aria-label="Print work order">
-            <Printer aria-hidden />
-          </Button>
+          {/*
+            The accessible name lives on the button. The tooltip repeats it
+            visually for sighted pointer and keyboard users — it does not
+            supply it, which is why the button is still usable with the
+            tooltip removed.
+          */}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Print work order">
+                <Printer aria-hidden />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Print work order</TooltipContent>
+          </Tooltip>
           <Button variant="secondary">Add note</Button>
           <Button variant="primary">Complete and invoice</Button>
           <DropdownMenu>
@@ -272,10 +290,10 @@ export function WorkOrderDetailSpecimen({ state = "default" }: { state?: Specime
           </Card>
         </TabsContent>
       </Tabs>
-    </DetailPage>
+      </DetailPage>
+    </TooltipProvider>
   );
 }
-
 
 /**
  * Destructive confirmation. The dialog names the object, states what is lost,
@@ -297,8 +315,8 @@ function CancelWorkOrderDialog() {
         </DialogHeader>
         <div className="mt-[var(--ds-space-4)] space-y-[var(--ds-space-3)] text-sm">
           <p>
-            {workOrder.technician} is released from the {workOrder.window.toLowerCase()} window
-            and the customer contact is notified. Recorded labor and parts stay on the record.
+            Cancelling releases {workOrder.technician} from {workOrder.window} and notifies{" "}
+            {workOrder.contact}. Recorded labor and parts stay on the record.
           </p>
           <p className="text-[var(--ds-muted)]">
             You can reopen this work order for 30 days.

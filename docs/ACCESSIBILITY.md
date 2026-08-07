@@ -29,8 +29,10 @@ Both were added after they found real defects, not as ceremony. The first run fl
 
 The last one produced a token: `--ds-border-control` for the boundary of an interactive control, kept distinct from `--ds-border`, which only groups and separates and may stay quiet. A separator and an input edge carry different obligations.
 
+The interaction suite covers the behaviors axe cannot see, because axe never opens anything: every overlay takes focus, keeps it while open, closes on Escape, and returns focus to its trigger; menus and tabs operate from the keyboard; a tooltip appears on keyboard focus and is never the control's accessible name.
+
 ## What is not checked mechanically
 
-Automated passes catch a minority of real problems. Keyboard order, focus restoration after a dialog closes, screen-reader phrasing, and whether an error message actually tells someone how to recover all need a person. Sticky positioning is released during screenshot capture, so focus-obscured-by-sticky-content is specifically not covered by these suites.
+Automated passes catch a minority of real problems. Screen-reader phrasing, whether an error message actually tells someone how to recover, and whether a flow makes sense without sight all need a person. Sticky positioning is released during screenshot capture, so focus-obscured-by-sticky-content is specifically not covered.
 
-A green axe run means nothing was caught, not that nothing is wrong.
+A green run means nothing was caught, not that nothing is wrong.

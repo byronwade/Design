@@ -78,11 +78,18 @@ Keep the route out of production builds. It ships realistic-looking data, and a 
 
 | Suite | Covers | Blind to |
 | --- | --- | --- |
-| appearance | spacing, type, borders, radii, composition, theme | behavior, semantics |
+| appearance | spacing, type, borders, radii, composition, theme | behavior, semantics, anything that needs a click |
 | layout | no page scrolls horizontally, at every state and viewport | anything visual |
-| accessibility | axe WCAG 2.0/2.1/2.2 A and AA, in both themes | keyboard order, focus restoration |
+| accessibility | axe WCAG 2.0/2.1/2.2 A and AA, in both themes | whether anything opens, keyboard paths |
+| interactions | overlays take and restore focus, Escape closes, menus and tabs work from the keyboard, overlay appearance | screen-reader phrasing, pointer gestures |
 
-The layout suite exists because of a real bug it caught: an `sr-only` label inside a table escaped its scroll container — absolutely positioned elements resolve against the nearest *positioned* ancestor, and there wasn't one — and silently widened the page at narrow viewports. Nothing visible was out there, so no screenshot review would have found it.
+Two of these exist because of specific failures.
+
+The **layout** suite caught an `sr-only` label inside a table escaping its scroll container — absolutely positioned elements resolve against the nearest *positioned* ancestor, and there wasn't one — which silently widened the page at narrow viewports. Nothing visible was out there, so no screenshot review would have found it.
+
+The **interactions** suite exists because three registered primitives — Sheet, Popover, Tooltip — had never been rendered anywhere, and the dialog this system calls a canonical destructive confirmation had never been opened. Everything typechecked. `npm run design:registry` now fails on a registered component that nothing renders, so unexercised vocabulary cannot accumulate again.
+
+Interaction tests are the ones most likely to encode a wrong mental model rather than a real contract. The first version of the menu test asserted that one `ArrowDown` after opening reaches the first item; Radix already focuses the first item on open, so the test was flaky and its premise was wrong. When an interaction test is intermittent, suspect the assertion before the component.
 
 `npm run design:contrast` complements the axe run. Axe only sees pairs that happen to appear in a specimen; the contrast check verifies every pair the tokens *declare*, in both themes, without a browser.
 

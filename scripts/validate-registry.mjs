@@ -94,6 +94,33 @@ for (const [id, specimen] of Object.entries(registry.specimens ?? {})) {
   }
 }
 
+/*
+ * Every registered component is rendered by something.
+ *
+ * A primitive nobody renders is vocabulary nobody has verified: it typechecks,
+ * it has never been seen, and agents are still invited to use it. Counting
+ * transitive use is the honest rule — `Label` is exercised through `Field`,
+ * and requiring it to appear in a specimen directly would only produce
+ * contrived usage.
+ */
+const renderSites = [
+  ...collect("src/specimens"),
+  ...collect("src/components"),
+  ...collect("src/patterns"),
+].map((file) => ({ file, source: fs.readFileSync(path.join(root, file), "utf8") }));
+
+for (const [name, entry] of Object.entries(registry.components ?? {})) {
+  const usage = new RegExp(`<${name}[\\s/>]`);
+  const rendered = renderSites.some(
+    (site) => site.file !== entry.path && usage.test(site.source),
+  );
+  if (!rendered) {
+    failures.push(
+      `${name}: registered but never rendered — exercise it in a specimen or remove it from the vocabulary`,
+    );
+  }
+}
+
 // Every specimen file is reachable from the manifest agents actually read.
 const manifest = fs.readFileSync(path.join(root, "src/specimens/index.tsx"), "utf8");
 for (const id of Object.keys(registry.specimens ?? {})) {

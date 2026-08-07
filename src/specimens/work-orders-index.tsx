@@ -1,11 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { ClipboardList, Filter, MoreHorizontal, Plus, RotateCw } from "lucide-react";
+import { ClipboardList, Columns3, Filter, MoreHorizontal, Plus, RotateCw } from "lucide-react";
 import { Alert } from "../components/ui/alert";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Checkbox } from "../components/ui/checkbox";
+import { Field, FieldControl, FieldDescription, FieldLabel } from "../components/ui/field";
+import { Input } from "../components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +22,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "../components/ui/sheet";
 import { Skeleton } from "../components/ui/skeleton";
 import {
   Table,
@@ -31,6 +44,7 @@ import {
 } from "../components/ui/table";
 import { EmptyState } from "../components/empty-state";
 import { Pagination } from "../components/pagination";
+import { SelectableRow } from "../components/selectable-row";
 import { SearchField } from "../components/search-field";
 import { ListPage } from "../patterns/list-page";
 import {
@@ -139,10 +153,81 @@ export function WorkOrdersIndexSpecimen({ state = "default" }: { state?: Specime
               ))}
             </SelectContent>
           </Select>
-          <Button variant="ghost">
-            <Filter aria-hidden />
-            More filters
-          </Button>
+          {/*
+            Filters that do not fit the command region go to an edge panel
+            rather than a growing row of controls. The sheet keeps the list
+            visible behind it, which matters when the point of filtering is
+            to watch the result set change.
+          */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost">
+                <Filter aria-hidden />
+                More filters
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right">
+              <SheetHeader>
+                <SheetTitle>Filter work orders</SheetTitle>
+                <SheetDescription>Applies on top of the search and status filters.</SheetDescription>
+              </SheetHeader>
+              <SheetBody className="space-y-[var(--ds-space-6)]">
+                <fieldset className="min-w-0">
+                  <legend className="text-sm font-medium">Priority</legend>
+                  <div className="mt-[var(--ds-space-3)] space-y-[var(--ds-space-2)]">
+                    <SelectableRow control={<Checkbox defaultChecked />} label="Urgent" />
+                    <SelectableRow control={<Checkbox defaultChecked />} label="Standard" />
+                    <SelectableRow control={<Checkbox />} label="Low" />
+                  </div>
+                </fieldset>
+                <Field>
+                  <FieldLabel>Agreement tier</FieldLabel>
+                  <Select defaultValue="any">
+                    <FieldControl>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                    </FieldControl>
+                    <SelectContent>
+                      <SelectItem value="any">Any tier</SelectItem>
+                      <SelectItem value="platinum">Platinum</SelectItem>
+                      <SelectItem value="standard">Standard</SelectItem>
+                      <SelectItem value="none">No agreement</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FieldDescription>Filters by the contract in force on the job date.</FieldDescription>
+                </Field>
+                <Field>
+                  <FieldLabel>Purchase order</FieldLabel>
+                  <FieldControl>
+                    <Input placeholder="PO-99214" />
+                  </FieldControl>
+                </Field>
+              </SheetBody>
+              <SheetFooter>
+                <Button variant="ghost">Clear all</Button>
+                <Button variant="primary">Apply filters</Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+
+          {/* Column control is a popover: small, anchored, and non-modal. */}
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost">
+                <Columns3 aria-hidden />
+                Columns
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end">
+              <p className="mb-[var(--ds-space-3)] text-sm font-medium">Visible columns</p>
+              <div className="space-y-[var(--ds-space-2)]">
+                {["Site and asset", "Status", "Technician", "Window", "Amount"].map((column) => (
+                  <SelectableRow key={column} control={<Checkbox defaultChecked />} label={column} />
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
         </>
       }
       selection={

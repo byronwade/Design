@@ -15,8 +15,16 @@ const PORT = 5199;
  *   caret is hidden — a blinking caret alone will flip pixels between runs.
  * - `scale: "css"` keeps images at 1x rather than the device ratio.
  *
- * A small residual tolerance remains for anti-aliasing differences across
- * kernels. It is deliberately tight enough that a moved border still fails.
+ * The tolerance is an absolute pixel budget, not a ratio. A ratio scales with
+ * image size, and that is how it hides things: adding a whole ghost button to
+ * a 1440-wide page changed only 191 pixels — a ghost control on a matching
+ * background is nothing but glyph ink — while a 0.002 ratio was quietly
+ * allowing about 3,000. The suite reported success for a new control.
+ *
+ * 100 pixels absorbs anti-aliasing along a few glyph edges and fails on
+ * anything that is actually a component. If a font or rasterizer difference
+ * ever pushes a legitimate run past it, the baselines are wrong for that
+ * environment and should be regenerated there — loudly, rather than absorbed.
  */
 export default defineConfig({
   testDir: "tests",
@@ -39,7 +47,7 @@ export default defineConfig({
       animations: "disabled",
       caret: "hide",
       scale: "css",
-      maxDiffPixelRatio: 0.002,
+      maxDiffPixels: 100,
     },
   },
   webServer: {

@@ -50,7 +50,7 @@ npm run typecheck         # primitive and specimen contracts
 npm run design:render     # every specimen, in every state it declares, actually mounts
 npm run design:verify     # all five, no browser needed
 
-npm run design:visual     # appearance, layout, and axe over the specimen matrix
+npm run design:visual     # appearance, layout, axe, and interaction over the specimen matrix
 npm run design:baselines  # regenerate screenshots after an intended change
 ```
 

@@ -8,7 +8,9 @@ This repository implements it over the specimen manifest: `npm run design:visual
 
 Screenshot tests are strongest for spacing, typography, borders, radii, shell geometry, icon alignment, responsive composition, and state presentation.
 
-They do not prove accessibility, semantics, keyboard behavior, or correctness. Run those separately — the same command also runs an axe pass and a layout pass, and `npm run design:verify` covers registry, token, type, contrast, and render checks.
+They do not prove accessibility, semantics, keyboard behavior, or correctness. Run those separately — the same command also runs an axe pass, a layout pass, and an interaction pass, and `npm run design:verify` covers registry, token, type, contrast, and render checks.
+
+Screenshots also only capture pages as they load, which leaves overlays with no coverage at all: a dialog exists only after an interaction. Capture those from the interaction suite, at viewport size rather than full page — an overlay is anchored to the viewport, and a full-page capture would show it against a stretched backdrop it never appears on.
 
 ## Determinism is engineered
 
@@ -20,7 +22,13 @@ A baseline that flickers gets ignored, and an ignored baseline is worse than non
 - **Fixed data and clock.** Specimen fixtures are static. Nothing derives from `Date.now()`.
 - **1x scale.** `scale: "css"` keeps images independent of device pixel ratio.
 
-A small residual tolerance absorbs anti-aliasing differences across kernels. Keep it tight enough that a moved border still fails.
+## Set the tolerance in pixels, not percent
+
+A residual tolerance absorbs anti-aliasing along glyph edges. Express it as an absolute pixel budget, because a ratio scales with image size and that is how it hides things.
+
+This suite learned it the expensive way. A `maxDiffPixelRatio` of 0.002 sounds strict and, on a 1440-wide page, permits roughly 3,000 changed pixels. Adding a whole ghost button to the command region changed **191** — a ghost control on a matching background is nothing but glyph ink — so the suite reported success for a new control. Tightening to `maxDiffPixels: 100` immediately surfaced nine real changes that had been passing silently.
+
+Verify the budget is achievable rather than merely comfortable: run the suite twice without regenerating. If unchanged specimens are pixel-identical run to run, the tolerance can be small enough to catch a component, and anything larger is slack you cannot spend.
 
 ## Capture artifacts are not design
 
