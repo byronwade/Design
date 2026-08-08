@@ -1,8 +1,117 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "../../lib/utils";
-const buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--ds-radius-control)] text-sm font-medium transition-[background-color,color,border-color,box-shadow,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:translate-y-px",{variants:{variant:{primary:"bg-[var(--ds-accent)] text-[var(--ds-accent-fg)]",secondary:"border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:border-[var(--ds-border-strong)]",ghost:"text-[var(--ds-fg)] hover:bg-[var(--ds-surface-subtle)]",destructive:"bg-[var(--ds-danger)] text-white"},size:{sm:"h-[var(--ds-control-sm)] px-3",md:"h-[var(--ds-control-md)] px-4",touch:"min-h-[var(--ds-control-touch)] px-4",icon:"size-[var(--ds-control-md)]"}},defaultVariants:{variant:"secondary",size:"md"}});
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants>{asChild?:boolean}
-export function Button({className,variant,size,asChild,...props}:ButtonProps){const Comp=asChild?Slot:"button";return <Comp className={cn(buttonVariants({variant,size}),className)} {...props}/>}
-export {buttonVariants};
+import { LoaderCircle } from "lucide-react";
+import { cn, focusRing } from "../../lib/utils";
+
+const buttonVariants = cva(
+  cn(
+    "relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
+    "rounded-[var(--ds-radius-control)] text-sm font-medium",
+    "transition-[background-color,color,border-color,box-shadow,transform] duration-[var(--ds-motion-fast)] ease-[var(--ds-ease-out)]",
+    "active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
+    "[&_svg]:size-[var(--ds-icon-md)] [&_svg]:shrink-0",
+    focusRing,
+  ),
+  {
+    variants: {
+      variant: {
+        primary:
+          "bg-[var(--ds-action-primary)] text-[var(--ds-action-primary-fg)] shadow-[var(--ds-shadow-raised)] hover:bg-[var(--ds-action-primary-hover)]",
+        secondary:
+          "border border-[var(--ds-border-control)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:border-[var(--ds-border-strong)] hover:bg-[var(--ds-surface-subtle)]",
+        ghost: "text-[var(--ds-fg)] hover:bg-[var(--ds-surface-subtle)]",
+        destructive:
+          "bg-[var(--ds-danger)] text-[var(--ds-danger-fg)] hover:bg-[var(--ds-danger-hover)]",
+      },
+      size: {
+        sm: "h-[var(--ds-control-sm)] px-3",
+        md: "h-[var(--ds-control-md)] px-4",
+        lg: "h-[var(--ds-control-lg)] px-5",
+        touch: "min-h-[var(--ds-control-touch)] px-5",
+        icon: "size-[var(--ds-control-md)]",
+      },
+    },
+    defaultVariants: { variant: "secondary", size: "md" },
+  },
+);
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+  /** Prevents activation, announces progress, and preserves the button label. */
+  loading?: boolean;
+  /** Optional progress copy. Omit it to preserve the button's existing width. */
+  loadingText?: string;
+}
+
+/**
+ * Every button action in the system. Icon-only buttons must still carry an
+ * accessible name via `aria-label` (UI013); `size="icon"` does not excuse it.
+ */
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    className,
+    variant,
+    size,
+    asChild = false,
+    loading = false,
+    loadingText,
+    disabled,
+    type,
+    onClick,
+    children,
+    ...props
+  },
+  ref,
+) {
+  const Comp = asChild ? Slot : "button";
+
+  return (
+    <Comp
+      ref={ref}
+      type={asChild ? undefined : (type ?? "button")}
+      disabled={asChild ? undefined : disabled || loading}
+      aria-disabled={asChild && (disabled || loading) ? true : undefined}
+      aria-busy={loading || undefined}
+      data-loading={loading || undefined}
+      className={cn(
+        buttonVariants({ variant, size }),
+        asChild && (disabled || loading) && "pointer-events-none opacity-50",
+        className,
+      )}
+      onClick={(event) => {
+        if (disabled || loading) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+      {...props}
+    >
+      {loading && <LoaderCircle aria-hidden className="ds-spinner-motion" />}
+      {loadingText && loading ? loadingText : children}
+    </Comp>
+  );
+});
+
+export interface IconButtonProps
+  extends Omit<ButtonProps, "aria-label" | "children" | "size"> {
+  /** Required accessible name for the icon-only action. */
+  label: string;
+  children: React.ReactNode;
+}
+
+/** Icon-only action with an accessible name made mandatory by the type system. */
+export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
+  function IconButton({ label, children, ...props }, ref) {
+    return (
+      <Button ref={ref} size="icon" aria-label={label} {...props}>
+        {children}
+      </Button>
+    );
+  },
+);
+
+export { buttonVariants };

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Explicit sources: the utilities live in the SDK, one directory up. */
+@source "../src";
+@source "../harness";
+
+/*
+ * The harness pins a webfont. This is a testing decision, not a design one:
+ * `--ds-font-sans` resolves to `system-ui` by default, which renders as a
+ * different face on every machine and would make screenshot baselines
+ * meaningless. Consuming products override the token with their own brand
+ * face; the harness overrides it with a fixed one.
+ */
+@import "@fontsource-variable/inter/index.css";
+@import "../src/styles/tokens.css";
+
+:root {
+  --ds-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--ds-bg);
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Screenshot-only neutralizations, applied by `?capture=1` and never by the
+ * `Open bare` link a human uses.
+ *
+ * Caret blink is not motion, it is a timer, and it will flip a pixel between
+ * two otherwise identical runs.
+ */
+html[data-screenshot="true"] * {
+  caret-color: transparent !important;
+}
+
+/*
+ * A full-page screenshot expands the viewport to the document height, which
+ * puts every sticky element at the bottom of the *document* — floating over
+ * the middle of the content it is supposed to sit beneath. The resulting
+ * baseline looks like a layout bug that does not exist, and a baseline nobody
+ * trusts is a baseline nobody reads.
+ *
+ * Releasing sticky positioning during capture makes the full-page image show
+ * all the content, unoccluded. Sticky *behavior* is not covered by these
+ * screenshots; it belongs to interaction tests.
+ */
+html[data-screenshot="true"] [class~="sticky"],
+html[data-screenshot="true"] [class*=":sticky"] {
+  position: static !important;
+}

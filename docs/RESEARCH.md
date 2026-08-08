@@ -17,13 +17,34 @@ Sources:
 
 ## Linear
 
-Linear's redesign work is a model for system-level UI decisions: reduce visual noise while increasing hierarchy and useful density; prototype complete screens and flows rather than isolated atoms; maintain a north-star visual language; stress-test environment, appearance, and hierarchy; verify list, board, timeline, split, and fullscreen views; and use variables so light/dark themes share one system.
+Linear is the first preset's primary interaction and visual reference. The
+research baseline is dated March 12, 2026, when Linear documented its latest UI
+refresh. The SDK targets the publicly observable shell hierarchy, geometry,
+density, states, theme behavior, selection model, inspector model, command
+surfaces, and restrained motion. It does not ship Linear names, logos, copy,
+screenshots, or proprietary assets.
 
-The lesson is not to copy Linear's appearance. It is to test every foundational decision across real product states before declaring it a system.
+The 2026 refresh makes content the highest-contrast layer while sidebar and
+global chrome recede; reduces and redraws icons; uses compact rounded tabs;
+removes unnecessary separators; standardizes headers, navigation, and view
+controls; and moves default palettes toward warmer, less-saturated neutrals.
+The earlier redesign describes an LCH theme generator whose semantic aliases
+cover surfaces, text, icons, and controls across light, dark, custom, and
+high-contrast output.
+
+Public sources do not disclose a complete production token file. Exact values
+in this repository are therefore either measured from public product imagery
+or explicitly identified as implementation estimates. A claim of authenticated
+pixel identity requires authorized product captures and computed styles. See
+[`LINEAR_REFERENCE.md`](./LINEAR_REFERENCE.md) for the evidence matrix,
+measurements, keyboard model, and fidelity boundary.
 
 Sources:
-- https://linear.app/now/a-design-reset
+- https://linear.app/now/behind-the-latest-design-refresh
+- https://linear.app/changelog/2026-03-12-ui-refresh
 - https://linear.app/now/how-we-redesigned-the-linear-ui
+- https://linear.app/docs/select-issues
+- https://linear.app/docs/search
 
 ## Cursor
 
