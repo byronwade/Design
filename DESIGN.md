@@ -1,19 +1,19 @@
 ---
-name: Warm Precision
+name: Precision Workbench
 status: authoritative
-principle: "Warm precision. Quiet power."
+principle: "Quiet chrome. Precise work."
 profiles: [workbench, guided, evidence, showcase]
 ---
 
-# Warm Precision
+# Precision Workbench
 
 This file is a design constitution, not an inspiration board. It defines the decisions agents and humans must preserve when building user-facing software.
 
-The system combines durable lessons from Linear, Vercel, Shopify Polaris, Cursor, OpenAI, Apple, shadcn, W3C, and design-engineering research without copying any one company's visual identity.
+The first preset is grounded in Linear's publicly observable product grammar as of March 2026: compact inverted-L chrome, planar work surfaces, dense rows, split inspectors, restrained motion, and keyboard-first action. The SDK uses independent naming, copy, icons, and assets; it does not ship Linear trade dress or claim affiliation.
 
 ## Thesis
 
-The work is visually dominant. Chrome supports it. Information is dense where comparison matters and spacious where comprehension matters. The interface is quiet until action is needed. Depth, motion, and disclosure explain behavior. Warmth keeps dense software comfortable.
+The work is visually dominant. Chrome supports it. Information is dense where comparison matters and spacious where comprehension matters. The interface is quiet until action is needed. Depth, motion, and disclosure explain behavior. Warm-neutral surfaces keep dense software calm without lowering required contrast.
 
 A good interface makes the user's job obvious, the next useful action clear, the current state trustworthy, and recovery possible.
 
@@ -286,4 +286,8 @@ For substantial work:
 8. Implement the smallest coherent solution.
 9. Render realistic sparse, normal, dense, error, and narrow states.
 10. Review keyboard, touch, focus, reduced motion, accessibility tree, and performance shape.
-11. Run structural
+11. Run structural, registry, type, contrast, render, interaction, accessibility, and visual checks.
+12. Inspect the complete diff and every changed screenshot baseline.
+13. Record intentional exceptions, evidence limits, and remaining system gaps.
+
+The workflow is complete only when the public API works from the packed package, the canonical states render at their declared viewports, keyboard and focus behavior remain operable, and the visual change has reviewable evidence.

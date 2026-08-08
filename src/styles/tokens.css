@@ -1,15 +1,319 @@
+/*
+ * Level 1 — Tokens.
+ *
+ * This file is the only place raw visual values are allowed. Primitives,
+ * patterns, specimens, and product code consume these names and never
+ * reintroduce parallel values (D-003, UI001–UI004, UI010, UI011).
+ *
+ * The defaults are a research-backed "precision workbench" preset: compact,
+ * planar, warm-neutral, and intentionally quieter in global chrome than in
+ * the work surface. It follows Linear's public interaction grammar without
+ * shipping Linear artwork, copy, or proprietary assets.
+ */
+
 :root {
-  --ds-bg: oklch(0.985 0.006 75); --ds-fg: oklch(0.19 0.012 55);
-  --ds-surface: oklch(0.995 0.003 75); --ds-surface-subtle: oklch(0.965 0.007 75);
-  --ds-muted: oklch(0.55 0.012 55); --ds-border: oklch(0.89 0.008 70); --ds-border-strong: oklch(0.78 0.012 65);
-  --ds-accent: oklch(0.53 0.11 45); --ds-accent-fg: oklch(0.99 0.004 75);
-  --ds-danger: oklch(0.58 0.2 27); --ds-success: oklch(0.55 0.14 150); --ds-warning: oklch(0.72 0.14 75);
-  --ds-radius-control: .5rem; --ds-radius-surface: .75rem; --ds-radius-overlay: .875rem;
-  --ds-space-1: .25rem; --ds-space-2: .5rem; --ds-space-3: .75rem; --ds-space-4: 1rem; --ds-space-6: 1.5rem; --ds-space-8: 2rem; --ds-space-12: 3rem;
-  --ds-control-sm: 2rem; --ds-control-md: 2.25rem; --ds-control-touch: 2.75rem;
-  --ds-shadow-overlay: 0 12px 32px rgb(20 16 12 / .12), 0 2px 8px rgb(20 16 12 / .08);
-  --ds-motion-fast: 120ms; --ds-motion-normal: 180ms; --ds-motion-slow: 280ms;
-  --ds-ease-out: cubic-bezier(.23,1,.32,1); --ds-ease-in-out: cubic-bezier(.77,0,.175,1); --ds-ease-drawer: cubic-bezier(.32,.72,0,1);
+  color-scheme: light;
+
+  /* Font families */
+  --ds-font-sans: "Inter Variable", "SF Pro Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-display: "Inter Variable", "SF Pro Display", var(--ds-font-sans);
+  --ds-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", monospace;
+
+  /* Type — tuned for dense operational interfaces, not marketing pages */
+  --ds-type-caption-size: 0.6875rem;
+  --ds-type-caption-line: 1rem;
+  --ds-type-meta-size: 0.75rem;
+  --ds-type-meta-line: 1rem;
+  --ds-type-ui-size: 0.8125rem;
+  --ds-type-ui-line: 1.25rem;
+  --ds-type-body-size: 0.875rem;
+  --ds-type-body-line: 1.3125rem;
+  --ds-type-title-size: 1.125rem;
+  --ds-type-title-line: 1.5rem;
+  --ds-type-heading-size: 1.25rem;
+  --ds-type-heading-line: 1.75rem;
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 510;
+  --ds-weight-semibold: 590;
+
+  /* Neutral surfaces and text. Content is stronger than global chrome. */
+  --ds-bg: oklch(0.972 0.004 75);
+  --ds-fg: oklch(0.22 0.012 65);
+  --ds-surface: oklch(0.995 0.002 75);
+  --ds-surface-subtle: oklch(0.95 0.006 75);
+  --ds-surface-overlay: oklch(0.995 0.002 75);
+  --ds-surface-chrome: oklch(0.958 0.005 75);
+  --ds-surface-hover: oklch(0.93 0.008 75);
+  --ds-muted: oklch(0.48 0.014 65);
+  --ds-quiet: oklch(0.58 0.012 65);
+  /*
+   * Three borders, because they carry different obligations.
+   * `border` groups and separates — decorative, may stay quiet.
+   * `border-control` is the boundary of an interactive control and must meet
+   * WCAG 1.4.11 (3:1) against every surface it sits on.
+   * `border-strong` is the emphasis step above it: hover, and filled tracks.
+   */
+  --ds-border: oklch(0.875 0.008 75);
+  --ds-border-control: oklch(0.61 0.014 65);
+  --ds-border-strong: oklch(0.51 0.016 65);
+
+  /* Accent — scarce, reserved for primary action, selection, and focus. */
+  --ds-accent: oklch(0.525 0.15 276);
+  --ds-accent-hover: oklch(0.49 0.155 276);
+  --ds-accent-fg: oklch(0.99 0.003 260);
+  --ds-accent-surface: oklch(0.94 0.035 276);
+
+  /* Filled action aliases can diverge from informational accent in dark mode. */
+  --ds-action-primary: var(--ds-accent);
+  --ds-action-primary-hover: var(--ds-accent-hover);
+  --ds-action-primary-fg: var(--ds-accent-fg);
+
+  /* Status — always paired with a non-color cue */
+  --ds-danger: oklch(0.52 0.19 27);
+  --ds-danger-hover: oklch(0.46 0.19 27);
+  --ds-danger-fg: oklch(0.99 0.004 27);
+  --ds-danger-surface: oklch(0.95 0.03 27);
+  --ds-success: oklch(0.46 0.12 150);
+  --ds-success-surface: oklch(0.955 0.03 150);
+  --ds-warning: oklch(0.52 0.11 75);
+  --ds-warning-surface: oklch(0.96 0.045 85);
+
+  /* Interaction state */
+  --ds-ring: var(--ds-accent);
+  --ds-selected: oklch(0.955 0.015 276);
+  --ds-scrim: oklch(0.16 0.01 260 / 0.48);
+
+  /* Radius — nested radii stay concentric; a child never out-rounds its parent */
+  --ds-radius-tight: 0.25rem;
+  --ds-radius-inner: 0.375rem;
+  --ds-radius-control: 0.375rem;
+  --ds-radius-surface: 0.625rem;
+  --ds-radius-overlay: 0.75rem;
+  --ds-radius-pill: 9999px;
+
+  /* Spacing */
+  --ds-space-half: 0.125rem;
+  --ds-space-1: 0.25rem;
+  --ds-space-1-5: 0.375rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-2-5: 0.625rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-12: 3rem;
+
+  /* Control, row, icon, and workbench geometry */
+  --ds-control-sm: 1.75rem;
+  --ds-control-md: 2rem;
+  --ds-control-lg: 2.25rem;
+  --ds-control-touch: 2.75rem;
+  --ds-row-compact: 1.75rem;
+  --ds-row-default: 2.25rem;
+  --ds-row-comfortable: 2.5rem;
+  --ds-icon-sm: 0.875rem;
+  --ds-icon-md: 1rem;
+  --ds-sidebar-width: 14.5rem;
+  --ds-topbar-height: 2.75rem;
+  --ds-viewbar-height: 2.5rem;
+  --ds-inspector-width: 20rem;
+
+  /* Measure — reading and form widths owned by patterns */
+  --ds-measure-prose: 68ch;
+  --ds-measure-form: 34rem;
+
+  /* Elevation — depth is tactical, for things that genuinely sit above */
+  --ds-shadow-overlay: 0 16px 48px rgb(16 18 22 / 0.16), 0 4px 12px rgb(16 18 22 / 0.1);
+  --ds-shadow-raised: 0 1px 2px rgb(16 18 22 / 0.08), 0 1px 1px rgb(16 18 22 / 0.05);
+
+  /* Z-index — the only authorized stacking values (UI011) */
+  --ds-z-base: 0;
+  --ds-z-sticky: 20;
+  --ds-z-overlay: 50;
+  --ds-z-popover: 60;
+  --ds-z-toast: 80;
+
+  /* Motion */
+  --ds-motion-fast: 110ms;
+  --ds-motion-normal: 170ms;
+  --ds-motion-slow: 240ms;
+  --ds-motion-loading: 900ms;
+  --ds-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ds-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ds-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
-.dark { --ds-bg: oklch(0.17 0.008 55); --ds-fg: oklch(0.91 0.008 75); --ds-surface: oklch(0.205 0.009 55); --ds-surface-subtle: oklch(0.235 0.009 55); --ds-muted: oklch(0.66 0.01 65); --ds-border: oklch(0.29 0.01 55); --ds-border-strong: oklch(0.38 0.012 55); --ds-accent: oklch(0.65 0.11 45); }
-@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+
+[data-ds-theme="light"] {
+  color-scheme: light;
+}
+
+[data-ds-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Measured from Linear's public 2026 product mock, then contrast-corrected. */
+  --ds-bg: oklch(0.144 0.003 247);
+  --ds-fg: oklch(0.874 0.015 261);
+  --ds-surface: oklch(0.186 0.003 248);
+  --ds-surface-subtle: oklch(0.225 0.004 255);
+  --ds-surface-overlay: oklch(0.25 0.005 255);
+  --ds-surface-chrome: oklch(0.16 0.003 248);
+  --ds-surface-hover: oklch(0.265 0.006 255);
+  --ds-muted: oklch(0.67 0.012 262);
+  --ds-quiet: oklch(0.55 0.012 262);
+  --ds-border: oklch(0.29 0.008 255);
+  --ds-border-control: oklch(0.515 0.012 260);
+  --ds-border-strong: oklch(0.61 0.014 260);
+
+  --ds-accent: oklch(0.72 0.12 276);
+  --ds-accent-hover: oklch(0.77 0.105 276);
+  --ds-accent-fg: oklch(0.15 0.012 276);
+  --ds-accent-surface: oklch(0.29 0.055 276);
+  --ds-action-primary: oklch(0.54 0.15 276);
+  --ds-action-primary-hover: oklch(0.49 0.155 276);
+  --ds-action-primary-fg: oklch(0.99 0.003 260);
+
+  --ds-danger: oklch(0.7 0.16 27);
+  --ds-danger-hover: oklch(0.76 0.15 27);
+  --ds-danger-fg: oklch(0.17 0.008 27);
+  --ds-danger-surface: oklch(0.29 0.06 27);
+  --ds-success: oklch(0.72 0.13 150);
+  --ds-success-surface: oklch(0.28 0.05 150);
+  --ds-warning: oklch(0.79 0.13 80);
+  --ds-warning-surface: oklch(0.3 0.05 80);
+
+  --ds-selected: oklch(0.245 0.018 276);
+  --ds-scrim: oklch(0.08 0.004 255 / 0.68);
+
+  --ds-shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.44), 0 2px 8px rgb(0 0 0 / 0.32);
+  --ds-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+/* Deliberately stronger than either aesthetic theme; shape and text remain cues. */
+[data-ds-contrast="high"] {
+  --ds-border: var(--ds-border-strong);
+  --ds-border-control: var(--ds-fg);
+  --ds-ring: var(--ds-fg);
+}
+
+[data-ds-density="compact"] {
+  --ds-control-md: var(--ds-control-sm);
+  --ds-row-default: var(--ds-row-compact);
+}
+
+/*
+ * Overlay motion is part of the token layer: keyframes, durations, and easing
+ * are motion values, and motion values have one owner. Primitives attach these
+ * classes instead of restating animation or pulling in a plugin (UI014).
+ */
+@keyframes ds-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ds-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ds-overlay-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ds-overlay-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(4px) scale(0.98); }
+}
+@keyframes ds-sheet-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes ds-sheet-out-right {
+  from { transform: none; }
+  to { transform: translateX(100%); }
+}
+@keyframes ds-sheet-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+@keyframes ds-sheet-out-left {
+  from { transform: none; }
+  to { transform: translateX(-100%); }
+}
+@keyframes ds-sheet-in-bottom {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes ds-sheet-out-bottom {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+@keyframes ds-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ds-skeleton-pulse {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 1; }
+}
+
+.ds-scrim-motion[data-state="open"] {
+  animation: ds-fade-in var(--ds-motion-fast) var(--ds-ease-out);
+}
+.ds-scrim-motion[data-state="closed"] {
+  animation: ds-fade-out var(--ds-motion-fast) var(--ds-ease-out);
+}
+.ds-overlay-motion[data-state="open"] {
+  animation: ds-overlay-in var(--ds-motion-fast) var(--ds-ease-out);
+}
+.ds-overlay-motion[data-state="closed"] {
+  animation: ds-overlay-out var(--ds-motion-fast) var(--ds-ease-out);
+}
+.ds-dialog-motion[data-state="open"] {
+  animation: ds-overlay-in var(--ds-motion-normal) var(--ds-ease-out);
+}
+.ds-dialog-motion[data-state="closed"] {
+  animation: ds-overlay-out var(--ds-motion-fast) var(--ds-ease-out);
+}
+.ds-sheet-motion-right[data-state="open"] {
+  animation: ds-sheet-in-right var(--ds-motion-slow) var(--ds-ease-drawer);
+}
+.ds-sheet-motion-right[data-state="closed"] {
+  animation: ds-sheet-out-right var(--ds-motion-normal) var(--ds-ease-drawer);
+}
+.ds-sheet-motion-left[data-state="open"] {
+  animation: ds-sheet-in-left var(--ds-motion-slow) var(--ds-ease-drawer);
+}
+.ds-sheet-motion-left[data-state="closed"] {
+  animation: ds-sheet-out-left var(--ds-motion-normal) var(--ds-ease-drawer);
+}
+.ds-sheet-motion-bottom[data-state="open"] {
+  animation: ds-sheet-in-bottom var(--ds-motion-slow) var(--ds-ease-drawer);
+}
+.ds-sheet-motion-bottom[data-state="closed"] {
+  animation: ds-sheet-out-bottom var(--ds-motion-normal) var(--ds-ease-drawer);
+}
+.ds-spinner-motion {
+  animation: ds-spin var(--ds-motion-loading) linear infinite;
+}
+.ds-skeleton-motion {
+  animation: ds-skeleton-pulse calc(var(--ds-motion-loading) * 2) var(--ds-ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-motion-fast: 0ms;
+    --ds-motion-normal: 0ms;
+    --ds-motion-slow: 0ms;
+    --ds-motion-loading: 0ms;
+  }
+
+  .ds-scrim-motion,
+  .ds-overlay-motion,
+  .ds-dialog-motion,
+  .ds-sheet-motion-right,
+  .ds-sheet-motion-left,
+  .ds-sheet-motion-bottom,
+  .ds-spinner-motion,
+  .ds-skeleton-motion {
+    animation: none;
+  }
+}

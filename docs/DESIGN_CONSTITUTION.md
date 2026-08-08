@@ -14,17 +14,14 @@ Level 5 normally consumes Levels 1–4. Changes to lower levels are explicit sys
 
 ## Laws
 
-D-001 Pages use an approved pattern or record the missing pattern.
-D-002 Primary page actions live in the pattern-owned action region.
-D-003 Tables use the approved data-table owner.
-D-004 Filters use the approved filtering owner.
-D-005 Page horizontal padding is pattern-owned.
-D-006 Product code does not introduce arbitrary visual values.
-D-007 Product code does not introduce raw brand/status colors.
-D-008 New button/input/overlay variants require system-level justification.
-D-009 Icons come from the project-approved icon owner.
-D-010 New primitives require explicit design-system work.
-D-011 Existing canonical patterns outrank agent interpretation.
-D-012 If no approved pattern exists, stop and identify the gap rather than silently inventing one.
+The canonical, stable `D-001` through `D-012` law catalog lives in the
+**Constitution** section of [`DESIGN.md`](../DESIGN.md). This document does not
+restate those identifiers: duplicated law lists previously assigned different
+meanings to the same IDs and created a competing source of truth (UI015).
+
+In practice: use an approved pattern, let patterns own page geometry and action
+regions, consume semantic tokens and approved primitives, search the registry
+before creating, keep critical actions visible, cover material states, and
+record a system gap when the vocabulary is genuinely missing.
 
 The goal is not to eliminate creativity. It is to move creativity to the correct layer: system design, new pattern design, and product-specific composition decisions happen deliberately and become reusable truth.
