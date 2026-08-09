@@ -69,6 +69,45 @@ for (const composition of compositions) {
   }
 }
 
+/**
+ * Props a primitive must not invent.
+ *
+ * A React Server Component cannot pass a function to a Client Component, so an
+ * `asChild` primitive that always attaches a handler cannot wrap a router link
+ * in server-rendered code — it throws "Event handlers cannot be passed to
+ * Client Component props" at request time, which no type check or static
+ * render will catch. Slot merges onto the child, so capturing the child's
+ * props is enough to assert the handler was never created.
+ */
+checks++;
+try {
+  let captured: Record<string, unknown> = {};
+
+  function Probe(props: Record<string, unknown>) {
+    captured = props;
+    return <a href="/somewhere">Go somewhere</a>;
+  }
+
+  renderToStaticMarkup(
+    <Button asChild>
+      <Probe />
+    </Button>,
+  );
+
+  if (typeof captured.onClick === "function") {
+    throw new Error(
+      "attached an onClick to an idle asChild button, which breaks it inside a Server Component",
+    );
+  }
+
+  console.log("ok    button · asChild passes no handler when idle");
+} catch (error) {
+  failures++;
+  console.error(
+    `FAIL  button · asChild passes no handler when idle — ${(error as Error).message}`,
+  );
+}
+
 for (const specimen of specimens) {
   for (const state of specimen.states) {
     checks++;

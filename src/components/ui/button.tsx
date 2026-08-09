@@ -67,27 +67,44 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   ref,
 ) {
   const Comp = asChild ? Slot : "button";
+  const inert = disabled || loading;
+
+  /*
+   * The handler is attached only when it has something to do — a caller's
+   * onClick, or an inert state whose activation must be swallowed.
+   *
+   * Attaching it unconditionally breaks the case this component exists to
+   * serve: `<Button asChild><Link/></Button>` inside a Server Component.
+   * Slot merges the handler onto the child, and a function prop crossing into
+   * a Client Component throws "Event handlers cannot be passed to Client
+   * Component props". A plain navigational button needs no handler at all, so
+   * it should not manufacture one.
+   */
+  const handleClick =
+    onClick || inert
+      ? (event: React.MouseEvent<HTMLButtonElement>) => {
+          if (inert) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event);
+        }
+      : undefined;
 
   return (
     <Comp
       ref={ref}
       type={asChild ? undefined : (type ?? "button")}
-      disabled={asChild ? undefined : disabled || loading}
-      aria-disabled={asChild && (disabled || loading) ? true : undefined}
+      disabled={asChild ? undefined : inert}
+      aria-disabled={asChild && inert ? true : undefined}
       aria-busy={loading || undefined}
       data-loading={loading || undefined}
       className={cn(
         buttonVariants({ variant, size }),
-        asChild && (disabled || loading) && "pointer-events-none opacity-50",
+        asChild && inert && "pointer-events-none opacity-50",
         className,
       )}
-      onClick={(event) => {
-        if (disabled || loading) {
-          event.preventDefault();
-          return;
-        }
-        onClick?.(event);
-      }}
+      onClick={handleClick}
       {...props}
     >
       {loading && <LoaderCircle aria-hidden className="ds-spinner-motion" />}
