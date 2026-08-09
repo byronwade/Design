@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { LoaderCircle } from "lucide-react";
 import { cn, focusRing } from "../../lib/utils";
@@ -91,7 +91,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       {...props}
     >
       {loading && <LoaderCircle aria-hidden className="ds-spinner-motion" />}
-      {loadingText && loading ? loadingText : children}
+      {/*
+       * Slottable is what makes `asChild` survive the spinner slot. Slot
+       * requires exactly one child, and `{loading && …}` contributes a second
+       * one — `false` — even when nothing renders, so an `asChild` button
+       * would throw "Slot failed to slot onto its children" whether or not it
+       * was loading. Marking the real content tells Slot which child to merge
+       * onto and where to place the spinner inside it.
+       */}
+      <Slottable>{loadingText && loading ? loadingText : children}</Slottable>
     </Comp>
   );
 });
