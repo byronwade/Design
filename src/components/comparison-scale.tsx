@@ -64,7 +64,7 @@ export function ComparisonScale({
           >
             <div
               className="h-2 rounded-[var(--ds-radius-pill)] bg-[var(--ds-accent)]"
-              style={{ width: max > 0 ? `${(item.amount / max) * 100}%` : "0%" }}
+              style={{ width: max > 0 ? `${(item.amount / max) * 100}%` : "0%" } /* ds-allow(UI001-inline-style): bar length is the data being displayed, not a design decision */}
             />
           </div>
         </div>

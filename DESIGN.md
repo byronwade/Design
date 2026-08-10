@@ -268,9 +268,12 @@ Recommended rule families:
 - UI012 critical action available only through hidden interaction;
 - UI013 missing accessible name/focus behavior;
 - UI014 motion without token/reduced-motion behavior;
-- UI015 competing source of truth.
+- UI015 competing source of truth;
+- UI016 import against the layer direction.
 
 Baseline existing debt, block new violations, then ratchet the baseline downward as affected code is touched.
+
+An intentional exception is recorded at the site, with its reason, in a form the linter verifies — an exception nobody can find is drift with a head start. A reasonless or stale exception is itself a violation.
 
 ## Design workflow
 

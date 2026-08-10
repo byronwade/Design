@@ -9,7 +9,7 @@
 7. Add Playwright or equivalent screenshot baselines, enumerated from the specimen manifest so every declared state and viewport is covered.
 8. Make registry search mandatory before UI creation. The SDK ships it: `npm run design:search <words>` and `npm run design:list`.
 9. Add `design:check`, `design:registry`, `design:tokens`, and `design:duplicates` to CI, then extend them with project-specific AST/lint rules.
-10. Baseline existing debt; block new violations; ratchet downward when touched.
+10. Baseline existing debt; block new violations; ratchet downward when touched. `design:check --write-baseline` records current per-file counts in `design-lint.baseline.json`; runs then fail only on new debt and print a ratchet hint when debt shrinks.
 
 ## Source-owned mode
 

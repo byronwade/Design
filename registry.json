@@ -356,6 +356,7 @@
     "UI012 critical action available only through hidden interaction",
     "UI013 missing accessible name/focus behavior",
     "UI014 motion without token/reduced-motion behavior",
-    "UI015 competing source of truth"
+    "UI015 competing source of truth",
+    "UI016 import against the layer direction"
   ]
 }

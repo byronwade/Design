@@ -15,7 +15,7 @@
 @import "../src/styles/tokens.css";
 
 :root {
-  --ds-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* ds-allow(UI015-token-owner): screenshots need one pinned font stack, not the platform cascade */
 }
 
 html {

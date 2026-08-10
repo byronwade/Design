@@ -194,7 +194,7 @@ export function HarnessShell({
             key={previewHref + viewport}
             title={`${specimen.title} — ${route.state}`}
             src={previewHref}
-            style={{ width: preview.width, height: preview.height }}
+            style={{ width: preview.width, height: preview.height } /* ds-allow(UI001-inline-style): preview dimensions come from the declared viewport matrix */}
             className="mx-auto block rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-bg)]"
           />
         </div>
