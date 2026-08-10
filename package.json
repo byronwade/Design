@@ -48,11 +48,15 @@
     "typecheck": "tsc --noEmit",
     "design:check": "node scripts/design-check.mjs src harness",
     "design:registry": "node scripts/validate-registry.mjs",
+    "design:list": "node scripts/design-search.mjs",
+    "design:search": "node scripts/design-search.mjs",
+    "design:tokens": "node scripts/token-check.mjs",
+    "design:duplicates": "node scripts/duplicate-check.mjs",
     "design:contrast": "node scripts/contrast-check.mjs",
     "design:render": "node --import tsx scripts/render-smoke.tsx",
     "design:visual": "playwright test",
     "design:baselines": "playwright test --update-snapshots",
-    "design:verify": "npm run design:registry && npm run design:check && npm run design:contrast && npm run typecheck && npm run design:render"
+    "design:verify": "npm run design:registry && npm run design:check && npm run design:tokens && npm run design:duplicates && npm run design:contrast && npm run typecheck && npm run design:render"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.11",

@@ -7,8 +7,8 @@
 5. Build a development-only `/design-system` route by iterating the specimen manifest in `src/specimens/index.tsx`. See `docs/SPECIMENS.md`.
 6. Add gold-standard list, detail, settings, evidence/dashboard, dialog, empty/error, and narrow/touch screens. The shipped specimens cover these; extend them with product-specific screens rather than replacing them.
 7. Add Playwright or equivalent screenshot baselines, enumerated from the specimen manifest so every declared state and viewport is covered.
-8. Make registry search mandatory before UI creation.
-9. Add `design:check` and `design:registry` to CI, then extend them with project-specific AST/lint rules.
+8. Make registry search mandatory before UI creation. The SDK ships it: `npm run design:search <words>` and `npm run design:list`.
+9. Add `design:check`, `design:registry`, `design:tokens`, and `design:duplicates` to CI, then extend them with project-specific AST/lint rules.
 10. Baseline existing debt; block new violations; ratchet downward when touched.
 
 ## Source-owned mode
@@ -20,6 +20,6 @@ one canonical owner in the consuming repository, and adopt the same registry,
 contrast, accessibility, and visual gates. Do not mix package imports and copied
 versions of the same component.
 
-A mature project should expose a command such as `ui find "filter bar"` or equivalent so agents can discover existing components by purpose, not only by filename.
+A mature project should expose a command such as `ui find "filter bar"` or equivalent so agents can discover existing components by purpose, not only by filename. `scripts/design-search.mjs` is the SDK's reference implementation: local, deterministic, and gap-aware.
 
 The design-system route is executable documentation. The registry is machine-readable documentation. `DESIGN.md` is normative judgment. Screenshot baselines are visual evidence. None of these replaces the others.

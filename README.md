@@ -25,6 +25,13 @@ evidence order:
 
 **Agents assemble before they design.** Search the registry, inspect the nearest canonical specimen, then use the reuse ladder: reuse → configure → extend → extract → create. If the system is missing a required primitive or pattern, identify the gap instead of silently inventing a competing one. `registry.json` records the known gaps; add to that list rather than filling one by accident.
 
+```bash
+npm run design:list               # the complete vocabulary, grouped, with recorded gaps
+npm run design:search combobox    # ranked matches by name, purpose, and variants — gaps included
+```
+
+Search before creation is D-007, and these commands are how it is done: a query that matches a recorded gap returns the gap and its warning, not silence.
+
 ## Vocabulary
 
 **Primitives** — Alert, Badge, Button, IconButton, Card, Checkbox, Dialog, DropdownMenu, Field, Input, Label, Popover, RadioGroup, Select, Separator, Sheet, Skeleton, Switch, Table, Tabs, Textarea, Tooltip.
@@ -48,16 +55,20 @@ Specimen, state, theme, and chrome all live in the URL, so every view — includ
 ```bash
 npm run design:registry   # registry completeness, both directions
 npm run design:check      # token, primitive, motion, and a11y-adjacent rules
+npm run design:tokens     # token-owner structure: naming groups, duplicates, dark parity
+npm run design:duplicates # UI008 — duplicate owners, near-duplicates, renaming wrappers
 npm run design:contrast   # every declared color pair, both themes, against WCAG
 npm run typecheck         # primitive and specimen contracts
 npm run design:render     # every specimen, in every state it declares, actually mounts
-npm run design:verify     # all five, no browser needed
+npm run design:verify     # all of the above, no browser needed
+
+npm run design:tokens -- --json   # the token vocabulary as DTCG-style JSON (CSS stays the source of truth)
 
 npm run design:visual     # appearance, layout, axe, and interaction over the specimen matrix
 npm run design:baselines  # regenerate screenshots after an intended change
 ```
 
-`design:registry` fails when a UI file exists without a registry entry, so a component cannot be created invisibly. `design:check` fails on raw colors, arbitrary radii and shadows, stacking values outside the token scale, raw pixel dimensions, `transition: all`, unapproved icon sources, and hand-built controls in patterns and specimens. `design:visual` additionally asserts that no specimen scrolls horizontally at any declared viewport — a failure class that neither types nor screenshots catch on their own.
+`design:registry` fails when a UI file exists without a registry entry, so a component cannot be created invisibly. `design:check` fails on raw colors, arbitrary radii and shadows, stacking values outside the token scale, raw pixel dimensions, `transition: all`, unapproved icon sources, and hand-built controls in patterns and specimens. `design:tokens` fails on duplicate declarations, tokens outside the authorized naming groups, dark-only orphans, and raw light colors with no dark counterpart. `design:duplicates` fails when one component name has two owning files, and reports near-duplicate and renaming-wrapper candidates for review without blocking. `design:visual` additionally asserts that no specimen scrolls horizontally at any declared viewport — a failure class that neither types nor screenshots catch on their own.
 
 ## Adoption
 
