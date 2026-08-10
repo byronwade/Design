@@ -4,8 +4,8 @@ shadcn-compatible components are the default primitive substrate.
 
 Before adding a component:
 
-1. Search `registry.json` by purpose and behavior.
-2. Search the consuming repository for semantic equivalents and near-duplicates.
+1. Search `registry.json` by purpose and behavior: `npm run design:search <words>` ranks components, patterns, specimens, and recorded gaps; `npm run design:list` prints the whole vocabulary.
+2. Search the consuming repository for semantic equivalents and near-duplicates. `npm run design:duplicates` senses the mechanical part (UI008): duplicate owners fail, near-duplicates and renaming wrappers are reported for review.
 3. Check the current shadcn catalog for an accessible primitive base.
 4. Check installed dependencies before adding a new library.
 5. Choose reuse → configure → extend → extract → create.
